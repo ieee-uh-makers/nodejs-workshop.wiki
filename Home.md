@@ -13,11 +13,11 @@ _Installing Node.js_ involves several steps.
 
 #### Step 1
 
-Download the 10.15.3 LTS 32-bit version of Node.js [here](https://nodejs.org). You should get an .MSI file.
+Download the 10.15.3 LTS version of Node.js (or better) [here](https://nodejs.org). Make sure you get the 32-bit version. You should get an .MSI file.
 
 #### Step 2
 
-Run the .MSI file and hit next at all the prompts.
+Run the .MSI file and hit Next at all the prompts.
 
 ### Installing Python 2
 
@@ -29,7 +29,7 @@ Download the Windows x86 MSI installer for Python 2.7.15 (or better) from [here]
 
 #### Step 2
 
-Run the .MSI file. Click next at all the prompts.
+Run the .MSI file. Click Next at all the prompts.
 
 #### Step 3
 
