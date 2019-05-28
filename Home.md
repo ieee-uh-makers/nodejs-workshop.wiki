@@ -1,10 +1,11 @@
 # Welcome to the nodejs-workshop wiki!
 
-[Node.js](https://nodejs.org/en/) is a software environment that lets your computer system execute Javascript code outside of a web browser. The environment is popular for running Javascript code that provides a [web service](https://en.wikipedia.org/wiki/Web_service). You can design your code to serve a web portal to an electronic system for people to operate. You can also design your code to serve a web-based [API](https://en.wikipedia.org/wiki/Application_programming_interface) for people to integrate their programs with. You can even design your code to let a remote user or program run a python script and return the output. The environment is available on Windows and Linux which includes Raspbian - a version of Linux designed for the [Raspberry Pi](https://www.raspberrypi.org/).
+[Node.js](https://nodejs.org/en/) is a software environment that lets your computer system execute Javascript code outside of a web browser. The environment is popular for running Javascript code that provides a [web service](https://en.wikipedia.org/wiki/Web_service). You can design your code to serve a web portal to an electronic system for people to operate. You can also design your code to serve a web-based [API](https://en.wikipedia.org/wiki/Application_programming_interface) for people to integrate their programs with. You can even design your code to let a remote user or program run a [Python](https://www.python.org/) script and return the output. The environment is available on Windows and Linux which includes Raspbian - a version of Linux designed for the [Raspberry Pi](https://www.raspberrypi.org/).
 
 ## Setting Up Your Development Environment
-
 _Setting up Your Development Environment_ involves _Installing Node.js_, and _Installing Webstorm_.
+
+The instructions assume you will want to develop Node.js code that is portable between your workstation and a Rasberry Pi running Raspbian which is a 32-bit operating system. The instructions assume you want to let Node.js run Python scripts.
 
 ### Installing Node.js
 
@@ -12,7 +13,7 @@ _Installing Node.js_ involves several steps.
 
 #### Step 1
 
-Download the 10.15.3 LTS version of Node.js [here](https://nodejs.org). You should get an .MSI file.
+Download the 10.15.3 LTS 32-bit version of Node.js [here](https://nodejs.org). You should get an .MSI file.
 
 #### Step 2
 
@@ -24,7 +25,7 @@ Installing Python 2 involves several steps.
 
 #### Step 1
 
-Download the Windows x86-64 MSI installer for Python 2.7.15 (or better) from [here](https://www.python.org/downloads/windows/). You should get an .MSI file.
+Download the Windows x86 MSI installer for Python 2.7.15 (or better) from [here](https://www.python.org/downloads/windows/). You should get an .MSI file.
 
 #### Step 2
 
