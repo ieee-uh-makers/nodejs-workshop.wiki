@@ -1,6 +1,6 @@
 # Welcome to the nodejs-workshop wiki!
 
-[Node.js](https://nodejs.org/en/) is a software environment that lets your computer system execute Javascript code outside of a web browser. The environment is useful for running [background processes](https://en.wikipedia.org/wiki/Background_process) or programs in Javascript that provide a [web service](https://en.wikipedia.org/wiki/Web_service). Your program can be designed to serve a web portal for people to control or a web-based [API](https://en.wikipedia.org/wiki/Application_programming_interface) for programs written by other people to integrate with. The environment is available on Windows and Linux which includes Raspbian - a version of Linux designed for the [Raspberry Pi](https://www.raspberrypi.org/).
+[Node.js](https://nodejs.org/en/) is a software environment that lets your computer system execute Javascript code outside of a web browser. The environment is popular for running Javascript code that provides a [web service](https://en.wikipedia.org/wiki/Web_service). You can design your code to serve a web portal for people to control. You can also design your code to serve a web-based [API](https://en.wikipedia.org/wiki/Application_programming_interface) for programs written by other people to integrate with. The environment is available on Windows and Linux which includes Raspbian - a version of Linux designed for the [Raspberry Pi](https://www.raspberrypi.org/).
 
 ## Setting Up Your Development Environment
 
