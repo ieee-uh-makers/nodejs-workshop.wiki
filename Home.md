@@ -8,7 +8,7 @@ _Setting up Your Development Environment_ involves _Installing Node.js_, and _In
 
 ### Installing Node.js
 
-Download 10.15.3 LTS version of Node.js [here](https://nodejs.org).
+Download the 10.15.3 LTS version of Node.js [here](https://nodejs.org).
 
 ### Installing Webstorm
 
