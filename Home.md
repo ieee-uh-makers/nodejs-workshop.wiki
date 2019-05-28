@@ -1,5 +1,6 @@
 # Welcome to the nodejs-workshop wiki!
 
+[Node.js](https://nodejs.org/en/) is a software environment that lets computer systems execute Javascript code outside of a web browser. The environment is useful for creating [background processes](https://en.wikipedia.org/wiki/Background_process) in Javascript that provide a web service.
 ## Setting Up Your Development Environment
 
 _Setting up Your Development Environment_ involves Installing Webstorm.
