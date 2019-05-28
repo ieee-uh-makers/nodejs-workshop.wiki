@@ -4,14 +4,18 @@
 
 ## Setting Up Your Development Environment
 
-_Setting up Your Development Environment_ involves Installing Webstorm.
+_Setting up Your Development Environment_ involves _Installing Node.js_, and _Installing Webstorm_.
+
+### Installing Node.js
+
+Download 10.15.3 LTS version of Node.js [here](https://nodejs.org).
 
 ### Installing Webstorm
 
-Webstorm is a Javascript [integrated development environment](https://en.wikipedia.org/wiki/Integrated_development_environment) that provides a source code editor, a debugger, and integration with a [version control system](https://en.wikipedia.org/wiki/Version_control) like [Git](https://en.wikipedia.org/wiki/Git). The editor will save us time because it features code completion and on-the-fly error detection for Node.js projects.
+Webstorm is a Javascript [integrated development environment](https://en.wikipedia.org/wiki/Integrated_development_environment) that provides a source code editor, a debugger, and integration with a [version control system](https://en.wikipedia.org/wiki/Version_control) like [Git](https://en.wikipedia.org/wiki/Git). The editor can save you time because it features code completion and on-the-fly error detection for Node.js projects.
 
 _Installing Webstorm_ involves several steps.
 
-#### Download Webstorm
+#### Step 1
 
 Get it here
