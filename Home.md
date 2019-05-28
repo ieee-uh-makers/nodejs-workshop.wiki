@@ -24,11 +24,13 @@ Installing Python 2 involves several steps.
 
 #### Step 1
 
-Install Python 2.7.15 64bit (or better):
-
-https://www.python.org/downloads/windows/
+Download the Windows x86-64 MSI installer for Python 2.7.15 (or better) from [here](https://www.python.org/downloads/windows/). You should get an .MSI file.
 
 #### Step 2
+
+Run the .MSI file. Click next at all the prompts.
+
+#### Step 3
 
 Click the Windows Start button and type **env**. You should see the **Edit the system environment variables** option appear in the search results. Click the option.
 
