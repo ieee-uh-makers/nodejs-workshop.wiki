@@ -18,7 +18,19 @@ Download the 10.15.3 LTS version of Node.js [here](https://nodejs.org). You shou
 
 Run the .MSI file and hit next at all the prompts.
 
+### Installing Python 2
 
+Install Python 2.7.15 64bit (or better):
+
+https://www.python.org/downloads/windows/
+
+After the installation, make your system PATH contains lines like these:
+
+```
+C:\Python27
+C:\Python27\include
+C:\Python27\Scripts
+```
 
 ### Installing Webstorm
 
