@@ -6,4 +6,4 @@ _Setting up Your Development Environment_ involves Installing Webstorm.
 
 ### Installing Webstorm
 
-Webstorm is a Javascript integrated development environment (IDE) that provides a source code editor, a debugger, and integration with a version control system (VCS).
+Webstorm is a Javascript [integrated development environment](https://en.wikipedia.org/wiki/Integrated_development_environment) (IDE) that provides a source code editor, a debugger, and integration with a version control system (VCS).
