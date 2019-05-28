@@ -20,11 +20,23 @@ Run the .MSI file and hit next at all the prompts.
 
 ### Installing Python 2
 
+Installing Python 2 involves several steps.
+
+#### Step 1
+
 Install Python 2.7.15 64bit (or better):
 
 https://www.python.org/downloads/windows/
 
-After the installation, make your system PATH contains lines like these:
+#### Step 2
+
+Click the Windows Start button and type **env**. You should see the **Edit the system environment variables** option appear in the search results. Click the option.
+
+Navigate to Environment Variables > System variables and locate the **Path** variable.
+
+#### Step 4
+
+Make sure the **Path** variable contains these lines:
 
 ```
 C:\Python27
