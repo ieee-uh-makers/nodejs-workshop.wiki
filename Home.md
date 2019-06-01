@@ -74,3 +74,9 @@ At _Installations Options_, select the options below and hit _Next_:
 At _Choose Start Menu Folder_, hit _Install_.
 
 At _Completing WebStorm Setup_, select _Reboot now_ and hit _Finish_.
+
+#### Step 3
+
+After the reboot, run WebStorm for the first time.
+
+At _Import WebStorm Settings From_, select _Do not import settings_ and hit _Ok_.
