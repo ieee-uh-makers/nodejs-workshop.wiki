@@ -66,5 +66,5 @@ At _Welcome to WebStorm Setup_, hit _Next_.
 At _Choose Install Location_, hit _Next_.
 
 At _Installations Options_, select these options:
-![Example](nodejs-workshop/wiki/webstorm-setup-installation-options.PNG)
+![Example](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki/webstorm-setup-installation-options.PNG)
 
