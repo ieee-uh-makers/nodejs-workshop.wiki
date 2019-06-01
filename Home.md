@@ -77,6 +77,10 @@ At _Completing WebStorm Setup_, select _Reboot now_ and hit _Finish_.
 
 #### Step 3
 
-After the reboot, run WebStorm for the first time.
+After the reboot, run and customize WebStorm for the first time.
 
 At _Import WebStorm Settings From_, select _Do not import settings_ and hit _Ok_.
+
+At _Set UI theme_, pick a theme and hit _Next_. You can always revisit this section by going to Settings > Appearance and Behavior > Appearance
+
+At _Download featured plugins_, just hit _Next_. You can always revisit this section by going to Settings > Plugins.
