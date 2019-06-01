@@ -70,3 +70,5 @@ At _Installations Options_, select the options below and hit _Next_:
 ![Example](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki/webstorm-setup-installation-options.PNG)
 
 At _Choose Start Menu Folder_, hit _Install_.
+
+At _Completing WebStorm Setup_, select _Reboot now_ and hit _Finish_.
