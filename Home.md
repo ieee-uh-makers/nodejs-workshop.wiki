@@ -69,4 +69,4 @@ At _Installations Options_, select these options:
 
 ![Example](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki/webstorm-setup-installation-options.PNG)
 
-![Example](master/wiki-assets/webstorm-setup-installation-options.PNG)
+![Example](tree/master/wiki-assets/webstorm-setup-installation-options.PNG)
