@@ -83,4 +83,4 @@ At the _Import WebStorm Settings From_ prompt, select _Do not import settings_ a
 
 At the _Set UI theme_ section, pick a theme and hit _Next_. You can always revisit the section by going to Settings > Appearance and Behavior > Appearance
 
-At the _Download featured plugins_ section, just hit _Start Using Webstorm_. You can always revisit the section by going to Settings > Plugins.
+At the _Download featured plugins_ section, just hit _Start Using WebStorm_. You can always revisit the section by going to Settings > Plugins.
