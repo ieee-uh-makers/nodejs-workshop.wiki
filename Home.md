@@ -29,7 +29,7 @@ Download the Windows x86 MSI installer for Python 2.7.15 (or better) from [here]
 
 #### Step 2
 
-Run the .MSI file. Click Next at all the prompts.
+Run the .MSI file. Click _Next_ at all the prompts.
 
 #### Step 3
 
