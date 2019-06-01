@@ -86,3 +86,7 @@ At the _Set UI theme_ section, pick a theme and hit _Next_. You can always revis
 At the _Download featured plugins_ section, just hit _Start Using WebStorm_. You can always revisit the section by going to Settings > Plugins.
 
 At the _WebStorm License Activation_ prompt, select _Evaluate for free_ and hit _Evaluate_. Recall that students can apply for a free license and activate WebStorm permanently.
+
+After customizing WebStorm, you should see the main menu below:
+
+![Main Menu](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-welcome.PNG)
