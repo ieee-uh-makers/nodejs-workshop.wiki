@@ -17,11 +17,11 @@ Download the 10.15.3 LTS version of Node.js (or better) [here](https://nodejs.or
 
 #### Step 2
 
-Run the .MSI file and hit Next at all the prompts.
+Run the .MSI file and hit _Next_ at all the prompts.
 
 ### Installing Python 2
 
-Installing Python 2 involves several steps.
+Installing Python 2 involves four steps.
 
 #### Step 1
 
@@ -51,7 +51,7 @@ C:\Python27\Scripts
 
 Webstorm is a Javascript [integrated development environment](https://en.wikipedia.org/wiki/Integrated_development_environment) that provides a source code editor, a debugger, and integration with a [version control system](https://en.wikipedia.org/wiki/Version_control) like [Git](https://en.wikipedia.org/wiki/Git). The editor can save you time because it features code completion and on-the-fly error detection for Node.js projects.
 
-_Installing Webstorm_ involves several steps.
+_Installing Webstorm_ involves two steps.
 
 #### Step 1
 
