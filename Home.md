@@ -58,3 +58,5 @@ _Installing Webstorm_ involves several steps.
 Download WebStorm [here](https://www.jetbrains.com/webstorm/).
 
 After you install WebStorm, it will run as a 30-day free trial. After the trial, WebStorm will need a license. Students can apply for a free license [here](https://www.jetbrains.com/student/).
+
+#### Step 2
