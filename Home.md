@@ -33,13 +33,13 @@ Run the .MSI file. Click _Next_ at all the prompts.
 
 #### Step 3
 
-Click the Windows Start button and type **env**. You should see the **Edit the system environment variables** option appear in the search results. Click the option.
+Click the Windows Start button and type _env_. You should see the _Edit the system environment variables_ option appear in the search results. Click the option.
 
-Navigate to Environment Variables > System variables and locate the **Path** variable.
+Navigate to Environment Variables > System variables and locate the _Path_ variable.
 
 #### Step 4
 
-Make sure the **Path** variable contains these lines:
+Make sure the _Path_ variable contains these lines:
 
 ```
 C:\Python27
