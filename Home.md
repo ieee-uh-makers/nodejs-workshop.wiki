@@ -66,4 +66,4 @@ At _Welcome to WebStorm Setup_, hit _Next_.
 At _Choose Install Location_, hit _Next_.
 
 At _Installations Options_, select these options:
-
+![Example](wiki/webstorm-setup-installation-options.PNG)
