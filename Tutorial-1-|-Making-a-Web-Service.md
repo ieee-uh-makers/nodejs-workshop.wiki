@@ -53,4 +53,6 @@ The .idea folder contains WebStorm project settings. The package.json file conta
 
 In WebStorm, select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Open in Terminal_.
 
-You should see a terminal at the bottom of WebStorm. In the terminal, enter `npm install express --save`.
+You should see a terminal at the bottom of WebStorm. In the terminal, enter:
+
+`npm install express --save`.
