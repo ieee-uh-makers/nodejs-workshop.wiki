@@ -35,7 +35,7 @@ At _Python Setup_, select the options below and hit _Install Now_:
 
 ![Python Setup](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/python-setup-step1.PNG)
 
-After the installation, hit _Close_.
+At the end of the installation, hit _Close_.
 
 #### Step 3
 
