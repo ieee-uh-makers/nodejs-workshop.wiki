@@ -35,5 +35,8 @@ If you see a popup that says "Windows Defender Firewall has blocked some feature
 
 If you see a popup that asks if you want to open the project in the same window or new window, click _New Window_.
 
-![New Project 2](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project3.PNG).
+![New Project 3](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project3.PNG).
 
+You should see your new project:
+
+![New Project 4](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project4.PNG).
