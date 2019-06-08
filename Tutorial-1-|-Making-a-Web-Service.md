@@ -55,4 +55,6 @@ In WebStorm, select and right-click _nodejs-workshop-tutorial_ node in the proje
 
 You should see a terminal at the bottom of WebStorm. In the terminal, enter:
 
-`npm install express --save`.
+`npm install express --save`
+
+Notice the npm command updates the package.json file.
