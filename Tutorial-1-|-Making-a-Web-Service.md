@@ -43,4 +43,4 @@ You should see your new project:
 
 ## Adding Express.js
 
-Select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Show in Explorer_ and enter the folder. These are your project files.
+Select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Show in Explorer_ and enter the project folder. These are your project files:
