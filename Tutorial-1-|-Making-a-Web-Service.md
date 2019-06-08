@@ -33,3 +33,5 @@ If you see a popup that says "Windows Defender Firewall has blocked some feature
 
 ![New Project 2](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project2.PNG).
 
+If you see a popup that asks if you want to open the project in the same window or new window, click _New Window_.
+
