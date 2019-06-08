@@ -31,8 +31,6 @@ At _New Project_, select _Node.js_ and click _Create_.
 
 If you see a popup that says "Windows Defender Firewall has blocked some features of this app", allow WebStorm to access Private and Public networks.
 
-![New Project 2](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project2.PNG).
-
 If you see a popup that asks if you want to open the project in the same window or new window, click _New Window_.
 
 ![New Project 2](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project3.PNG).
