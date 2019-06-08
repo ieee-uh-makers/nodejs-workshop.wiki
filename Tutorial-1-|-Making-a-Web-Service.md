@@ -4,4 +4,4 @@ This tutorial provides an introduction to making a web service using Node.js. It
 
 ## Setting Up Your Development Environment
 
-Make sure you setup your development environment according to the article [here](home)
+Make sure you setup your development environment according to the article [here](home).
