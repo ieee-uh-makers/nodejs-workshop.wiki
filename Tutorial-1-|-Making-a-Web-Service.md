@@ -12,4 +12,4 @@ Run WebStorm.
 
 If you haven't created a project before in WebStorm, you will see this page:
 
-[Welcome](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-welcome.PNG)
+![Welcome](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-welcome.PNG)
