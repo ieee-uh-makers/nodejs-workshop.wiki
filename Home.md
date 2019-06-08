@@ -56,9 +56,8 @@ Navigate to Environment Variables > System variables and locate the _Path_ varia
 Make sure the _Path_ variable contains these lines:
 
 ```
-C:\Python27
-C:\Python27\include
-C:\Python27\Scripts
+C:\Program Files\Python37\
+C:\Program Files\Python37\Scripts\
 ```
 
 ### Installing Webstorm
