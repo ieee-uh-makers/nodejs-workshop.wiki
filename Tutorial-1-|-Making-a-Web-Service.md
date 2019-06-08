@@ -27,4 +27,9 @@ To create a new project, click File > Project …
 
 At _New Project_, select _Node.js_ and click _Create_.
 
-![New Project](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project1.PNG).
+![New Project 1](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project1.PNG).
+
+If you see a popup that says "Windows Defender has blocked some features of this app", select the Private and Public networks options and click _Allow access_.
+
+![New Project 2](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project2.PNG).
+
