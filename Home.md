@@ -103,3 +103,5 @@ At the _WebStorm License Activation_ prompt, select _Evaluate for free_ and hit 
 After customizing WebStorm, you should see the main menu below:
 
 ![Main Menu](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-welcome.PNG)
+
+You're now ready to go to [Tutorial 1](https://github.com/ieee-uh-makers/nodejs-workshop/wiki/Tutorial-1-%7C-Making-a-Web-Service)!
