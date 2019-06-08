@@ -42,3 +42,5 @@ You should see your new project:
 ![New Project 4](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project4.PNG)
 
 ## Adding Express.js
+
+Select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Show in Explorer_ and enter the folder. These are your project files.
