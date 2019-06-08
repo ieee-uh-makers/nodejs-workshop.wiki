@@ -19,17 +19,17 @@ Download the 10.15.3 LTS version of Node.js (or better) [here](https://nodejs.or
 
 Run the .MSI file and hit _Next_ at all the prompts.
 
-### Installing Python 2
+### Installing Python 3
 
-Installing Python 2 involves four steps.
+Installing Python 3 involves four steps.
 
 #### Step 1
 
-Download the Windows x64 MSI installer for Python 2.7.15 (or better) from [here](https://www.python.org/downloads/windows/). You should get an .MSI file.
+Download the _Windows x86-64 executable installer_ for Python 3.7.3 (or better) from [here](https://www.python.org/downloads/windows/). You should get an .EXE file.
 
 #### Step 2
 
-Run the .MSI file. Click _Next_ at all the prompts.
+Run the .EXE file. Click _Next_ at all the prompts.
 
 #### Step 3
 
