@@ -15,4 +15,4 @@ If you haven't created a project before in WebStorm, you will see this page:
 
 ![Welcome](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-welcome.PNG)
 
-Click _Create a New Project_.
+Click _Create New Project_.
