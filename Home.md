@@ -29,7 +29,13 @@ Download the _Windows x86-64 executable installer_ for Python 3.7.3 (or better) 
 
 #### Step 2
 
-Run the .EXE file. Click _Next_ at all the prompts.
+Run the .EXE file.
+
+Select _Install launcher for all users_ and _Add Python 3.7 to PATH_ and hit _Install Now_.
+
+![Python Setup](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/python-setup-step1.PNG)
+
+Click _Next_ at all the prompts.
 
 #### Step 3
 
