@@ -47,7 +47,7 @@ Select and right-click _nodejs-workshop-tutorial_ node in the project menu. Clic
 
 ![New Project 5](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project5.PNG)
 
-The .idea folder contains WebStorm project settings. The package.json file contains Node Package Manager (NPM) settings. NPM makes extending your project with other people's code easy.
+The _.idea_ folder contains WebStorm project settings. The _package.json_ file contains Node Package Manager (NPM) settings. NPM makes extending your project with other people's code easy.
 
 ## Adding Express.js
 
@@ -57,4 +57,4 @@ You should see a terminal at the bottom of WebStorm. In the terminal, enter:
 
 `npm install express --save`
 
-Notice the npm command updates the package.json file.
+Notice the npm command updates the _package.json_ file.
