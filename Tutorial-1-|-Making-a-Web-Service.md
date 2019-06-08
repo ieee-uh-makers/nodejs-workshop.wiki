@@ -19,6 +19,12 @@ Click _Create New Project_.
 
 ### Creating another New Project
 
-If you have created a new project before, the next time you run WebStorm, the program will open the last project you worked on.
+If you have created a new project before, WebStorm will automatically open the last project you worked on.
 
-To create a new project, click File > Project ...
+To create a new project, click File > Project …
+
+### Setting up New Project
+
+At _New Project_, select _Node.js_ and click _Create_.
+
+![New Project](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project1.PNG).
