@@ -41,7 +41,9 @@ At _Optional Features_, select the options below and hit _Next_:
 
 At _Advanced Options_, select the options below and hit _Install_:
 
-![Python Setup](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/python-setup-step2.PNG)
+![Python Setup](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/python-setup-step3.PNG)
+
+At the end of the installation, hit _Close_.
 
 #### Step 3
 
