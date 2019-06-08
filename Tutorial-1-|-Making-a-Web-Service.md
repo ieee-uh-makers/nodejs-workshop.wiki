@@ -5,3 +5,11 @@ This tutorial provides an introduction to making a web service using Node.js. It
 ## Setting Up Your Development Environment
 
 Make sure your development environment is setup according to the article [here](home).
+
+## Creating a New Project in Web Storm
+
+Run WebStorm.
+
+If you haven't created a project before in WebStorm, you will see this page:
+
+[Welcome](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-welcome.PNG)
