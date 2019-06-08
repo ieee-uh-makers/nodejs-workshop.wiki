@@ -27,7 +27,7 @@ To create a new project, click File > Project …
 
 At _New Project_, select _Node.js. In the _Location_ box, name the project _nodejs-workshop-tutorial_ as shown below:
 
-![New Project 1](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project1.PNG).
+![New Project 1](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project1.PNG)
 
 Click _Create_.
 
