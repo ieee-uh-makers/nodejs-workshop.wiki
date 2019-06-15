@@ -69,14 +69,16 @@ Notice the npm command updates the _package.json_ file.
 
 Create a new file in the _Project Folder's Root_ called app.js. To do this in WebStorm, select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click New > JavaScript File.
 
+![App.js File](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project7.PNG)
+
 In the file add these lines:
 
 ```js
-const express = require('express')
-const app = express()
-const port = 3000
+const express = require('express');
+const app = express();
+const port = 3000;
 
-app.get('/', (req, res) => res.send('Hello World!'))
+app.get('/', (req, res) => res.send('Hello World!'));
 
-app.listen(port, () => console.log(`Example app listening on port ${port}!`))
+app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 ```
