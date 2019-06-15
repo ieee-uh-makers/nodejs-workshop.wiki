@@ -53,6 +53,8 @@ We call the location of the files within the folder the _Project Folder's Root_.
 
 The _.idea_ folder contains WebStorm project settings. The _package.json_ file contains Node Package Manager (NPM) settings. NPM makes extending your project with other people's code easy.
 
+We'll add more files to the folder later.
+
 ## Adding Express.js
 
 In WebStorm, select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Open in Terminal_.
@@ -65,5 +67,4 @@ Notice the npm command updates the _package.json_ file.
 
 ## Creating the app.js file
 
-Create a new file in the _Project Folder's Root_ called app.js.
-
+Create a new file in the _Project Folder's Root_ called app.js. To do this in WebStorm, select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click New > JavaScript File.
