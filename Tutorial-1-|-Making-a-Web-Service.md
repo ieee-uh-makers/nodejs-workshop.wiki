@@ -95,7 +95,7 @@ const express = require('express');
 
 The `require` keyword loads the _express_ module into a constant variable called _express_. A module is a package of reusable javascript code.
 
-Note: At the time of writing, Node.js is transitioning from using `require` to using `import` to load a module. The `import` keyword is experimental and not enabled by default so will not have Node.js load modules that way. For more information about the `import` keyword, click [here](https://nodejs.org/api/esm.html#esm_introduction)
+> Note: At the time of writing, Node.js is transitioning from using `require` to using `import` to load a module. The `import` keyword is experimental and not enabled by default so will not have Node.js load modules that way. For more information about the `import` keyword, click [here](https://nodejs.org/api/esm.html#esm_introduction)
 
 ```js
 const app = express();
