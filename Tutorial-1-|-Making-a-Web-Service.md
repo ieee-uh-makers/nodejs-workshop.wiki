@@ -58,7 +58,8 @@ We'll add more files to the folder later.
 ## Adding Express.js
 
 To save time writing a web service, we will use a web framework by a project called [Express](https://expressjs.com/). According to the project:
-Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. 
+
+> Express is a minimal and flexible Node.js web application framework that provides a robust set of features for web and mobile applications. 
 
 In WebStorm, select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Open in Terminal_.
 
