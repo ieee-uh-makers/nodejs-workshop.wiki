@@ -93,7 +93,7 @@ We'll discuss what each line does.
 const express = require('express');
 ```
 
-The `require` keyword loads the _express_ module into a constant variable called `express`. A module is a package of reusable javascript code.
+The `require` keyword loads the _express_ module into a constant called `express`. A module is a package of reusable javascript code.
 
 The `express` variable holds a [function](https://expressjs.com/en/api.html#express) exported by the _express_ module.
 
@@ -103,4 +103,4 @@ The `express` variable holds a [function](https://expressjs.com/en/api.html#expr
 const app = express();
 ```
 
-We call the `express` variable like a function to create an app object.
+We call the `express` constant like a function to create an [app](https://expressjs.com/en/api.html#app) object.
