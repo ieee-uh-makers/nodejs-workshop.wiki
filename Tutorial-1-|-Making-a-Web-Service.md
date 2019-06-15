@@ -43,9 +43,13 @@ You should see your new project:
 
 ## Locating Your Project Files
 
-Select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Show in Explorer_ and enter the project folder. These are your project files:
+Select and right-click _nodejs-workshop-tutorial_ node in the project menu. Click _Show in Explorer_. You should see a folder called _nodejs-workshop-tutorial_. This is your _Project Folder_.
+
+Enter the folder. You should see these files:
 
 ![New Project 5](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project5.PNG)
+
+These files live in the _Root_ of your _Project Folder_.
 
 The _.idea_ folder contains WebStorm project settings. The _package.json_ file contains Node Package Manager (NPM) settings. NPM makes extending your project with other people's code easy.
 
@@ -58,3 +62,7 @@ You should see a terminal at the bottom of WebStorm. In the terminal, enter:
 `npm install express --save`
 
 Notice the npm command updates the _package.json_ file.
+
+## Creating the app.js file
+
+Create a new file at the root of your project
