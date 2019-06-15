@@ -49,7 +49,7 @@ Enter the folder. You should see these files:
 
 ![New Project 5](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project5.PNG)
 
-We call the location of the files the _Project Folder Root_.
+We call the location of the files within the folder the _Project Folder's Root_.
 
 The _.idea_ folder contains WebStorm project settings. The _package.json_ file contains Node Package Manager (NPM) settings. NPM makes extending your project with other people's code easy.
 
