@@ -65,4 +65,4 @@ Notice the npm command updates the _package.json_ file.
 
 ## Creating the app.js file
 
-Create a new file at the _Project Folder Root_ called app.js.
+Create a new file in the _Project Folder's Root_ called app.js.
