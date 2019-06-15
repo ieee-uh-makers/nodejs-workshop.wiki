@@ -49,7 +49,7 @@ Enter the folder. You should see these files:
 
 ![New Project 5](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-new-project5.PNG)
 
-These files live in the _Root_ of your _Project Folder_.
+We call the location of the files the _Project Folder Root_.
 
 The _.idea_ folder contains WebStorm project settings. The _package.json_ file contains Node Package Manager (NPM) settings. NPM makes extending your project with other people's code easy.
 
@@ -65,4 +65,4 @@ Notice the npm command updates the _package.json_ file.
 
 ## Creating the app.js file
 
-Create a new file at the root of your project
+Create a new file at the _Project Folder Root_ called app.js.
