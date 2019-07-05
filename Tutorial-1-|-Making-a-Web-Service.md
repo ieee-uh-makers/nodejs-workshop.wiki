@@ -87,6 +87,8 @@ app.get('/', (req, res) => res.send('Hello World!'));
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 ```
 
+This is enough code to create our first app. If you _run_ the app.js file and point your web browser to http://localhost:3000 - you should see **hello world** as the output.
+
 We'll discuss what each line does.
 
 ```js
@@ -104,3 +106,13 @@ const app = express();
 ```
 
 We call the _express_ constant like a function to create an [app](https://expressjs.com/en/api.html#app) object.
+
+```js
+const app = express();
+```
+
+We will use port 3000 as the port our app will listen to for requests.
+
+```js
+const port = 3000;
+```
