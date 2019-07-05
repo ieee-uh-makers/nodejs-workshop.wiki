@@ -87,7 +87,7 @@ app.get('/', (req, res) => res.send('Hello World!'));
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 ```
 
-This is enough code to create our first app. If you _run_ the app.js file and point your web browser to http://localhost:3000 - you should see **hello world** as the output.
+This is enough code to create our first app. The app acts as a web server. If you _run_ the app.js file and point your web browser to the url http://localhost:3000 - you should see **hello world** as the output. The url called the _server root url_.
 
 We'll discuss what each line does.
 
@@ -111,11 +111,13 @@ We call the _express_ constant like a function to create an [app](https://expres
 const app = express();
 ```
 
-Our app will listen to port 3000 for connection requests by web browsers.
+Our app will listen to port 3000 for web requests by web browsers.
 
 ```js
 const port = 3000;
 ```
+
+This line sets up the app to listen for a HTTP [GET](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) request method at '/' or the _server root url_.
 
 ```js
 app.get('/', (req, res) => res.send('Hello World!'));
