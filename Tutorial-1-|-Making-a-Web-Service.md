@@ -111,8 +111,12 @@ We call the _express_ constant like a function to create an [app](https://expres
 const app = express();
 ```
 
-We will use port 3000 as the port our app will listen to for requests.
+Our app will listen to port 3000 for connection requests by web browsers.
 
 ```js
 const port = 3000;
+```
+
+```js
+app.get('/', (req, res) => res.send('Hello World!'));
 ```
