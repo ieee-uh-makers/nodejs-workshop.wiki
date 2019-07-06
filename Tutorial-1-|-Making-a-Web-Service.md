@@ -115,7 +115,7 @@ Our app will listen to port 3000 for web requests by web browsers.
 const port = 3000;
 ```
 
-In the statement below, we use the app's [get](http://expressjs.com/en/api.html#app.get.method) function to make our app listen for HTTP [GET](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) requests at '/' or the _server root url_. Each time you view the _server root url_ in a web browser, the browser initiates a GET request.
+In the statement below, we use the app's [get](http://expressjs.com/en/api.html#app.get.method) function to make our app listen for HTTP [GET](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) requests at '/' or the _server root url_. Each time you view the _server root url_ in a web browser, the browser sends a GET request.
 
 ```js
 app.get('/', (req, res) => res.send('Hello World!'));
