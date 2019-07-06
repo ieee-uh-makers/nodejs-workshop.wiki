@@ -101,10 +101,6 @@ The _express_ constant holds a [function](https://expressjs.com/en/api.html#expr
 
 >Note: At the time of writing, Node.js is transitioning from using `require` to `import` for loading a module. The `import` keyword is experimental and not enabled by default so we will not tell Node.js to load modules that way. For more information about the `import` keyword, click [here](https://nodejs.org/api/esm.html#esm_introduction)
 
-```js
-const app = express();
-```
-
 We call the _express_ constant like a function to create an [app](https://expressjs.com/en/api.html#app) object.
 
 ```js
