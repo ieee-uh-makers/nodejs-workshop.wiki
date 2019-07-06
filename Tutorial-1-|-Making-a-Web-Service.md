@@ -137,7 +137,7 @@ app.get('/', function(req, res) {
 
 The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression. 
 
-The _get_ function takes two parameters called the _path_ and the _callback_ in that order. The [path](http://expressjs.com/en/api.html#path-examples) is a string and can contain wildcards. The _callback_ is a function we design. Callbacks are like tasks. Node.js will run a task when the time is right. The _req_ parameter means request and _res_ parameter means response. The [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) parameters are passed to our function by _Express_ whether we need them or not.
+The _get_ function takes two parameters called the _path_ and the _callback_ in that order. The [path](http://expressjs.com/en/api.html#path-examples) is a string and can contain wildcards. The _callback_ is a function we design. Callbacks are like tasks. Node.js will run a task when the time is right. Our callback expects two parameters. The _req_ parameter means request and _res_ parameter means response. The [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) parameters are passed to our function by _Express_ whether we need them or not. Notice we use the response parameter to send information back to the web browser.
 
 We call [listen](http://expressjs.com/en/api.html#app.listen) with the port number to start the web service:
 
