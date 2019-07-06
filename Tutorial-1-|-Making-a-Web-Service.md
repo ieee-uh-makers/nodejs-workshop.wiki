@@ -1,5 +1,7 @@
 # Making a Web Service
 
+Web services are important for making interactive web pages designed using Javascript. A web service takes an input and returns an output. An example of an input could be information for adding a song to a library. An example of an output could the results of a search.
+
 This tutorial provides an introduction to making a web service using Node.js. It shows you how to setup a new project in [WebStorm](https://www.jetbrains.com/webstorm/) and develop the service using a web framework called [Express](https://expressjs.com/).
 
 ## Setting Up Your Development Environment
