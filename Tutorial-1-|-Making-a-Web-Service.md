@@ -117,7 +117,7 @@ Our app will listen to port 3000 for web requests by web browsers.
 const port = 3000;
 ```
 
-This line sets up the app to listen for a HTTP [GET](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) request method at '/' or the _server root url_.
+In the statement below, we use the app's [get](http://expressjs.com/en/api.html#app.get.method) function to make our app listen for HTTP [GET](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods) requests at '/' or the _server root url_.
 
 ```js
 app.get('/', (req, res) => res.send('Hello World!'));
@@ -133,4 +133,4 @@ app.get('/', function(req, res) {
 */
 ```
 
-The [app.get](http://expressjs.com/en/api.html#app.get.method) function uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression.
+The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression.
