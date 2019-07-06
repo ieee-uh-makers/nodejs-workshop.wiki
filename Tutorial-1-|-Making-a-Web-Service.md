@@ -89,7 +89,11 @@ app.get('/', (req, res) => res.send('Hello World!'));
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 ```
 
-This is enough code to create our first app. The app acts as a web service. If you _run_ the app.js file and point your web browser to the url http://localhost:3000 - you should see **hello world** as the output. The url called the _server root url_.
+This is enough code to create our first app. The app acts as a web service. If you _run_ the app.js file and point your web browser to the url:
+
+http://localhost:3000
+
+You should see **hello world** as the output. The url called the _server root url_.
 
 We'll discuss what each line does.
 
