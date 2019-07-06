@@ -125,7 +125,9 @@ app.get('/', (req, res) => res.send('Hello World!'));
 /* this line also does the same thing */
 
 /*
-app.get('/', function(req, res) { res.send('Hello World!') });
+app.get('/', function(req, res) { 
+  res.send('Hello World!') 
+});
 */
 ```
 
