@@ -139,6 +139,14 @@ The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6
 
 The _get_ function takes two parameters called the _path_ and the _callback_ in that order. The [path](http://expressjs.com/en/api.html#path-examples) is a string and can contain wildcards. The _callback_ is a function we design. The _req_ parameter means request and _res_ parameter means response. The [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) parameters are passed to our function by _Express_ whether we need them or not.
 
+We call [listen](http://expressjs.com/en/api.html#app.listen) with the port number to start the web service:
+
+```js
+app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+```
+
+The second parameter of listen is a callback function we design. In this function, we just log an event to the console.
+
 ## Extending the web service
 
 Let's extend the web service with two methods called _/hello_ and _/goodbye_. At the bottom of app.js, add this lines:
