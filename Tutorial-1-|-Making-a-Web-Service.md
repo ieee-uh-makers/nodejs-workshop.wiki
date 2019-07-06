@@ -160,7 +160,7 @@ app.get('/', function(req, res) {
 });
 ```
 
-Stop and run the _app.js_. You can see your new GET methods here:
+Stop and run the _app.js_ file again in WebStorm. You can see your new GET methods here:
 
 http://localhost:3000/hello
 
