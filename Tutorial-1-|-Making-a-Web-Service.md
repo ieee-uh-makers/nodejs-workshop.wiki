@@ -122,12 +122,14 @@ This line sets up the app to listen for a HTTP [GET](https://en.wikipedia.org/wi
 ```js
 app.get('/', (req, res) => res.send('Hello World!'));
 
-/* this line also does the same thing */
+/* the statement below also does the same thing: */
 
 /*
+
 app.get('/', function(req, res) { 
   res.send('Hello World!') 
 });
+
 */
 ```
 
