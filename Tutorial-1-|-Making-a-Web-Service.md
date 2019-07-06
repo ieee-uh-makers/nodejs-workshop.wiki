@@ -152,4 +152,5 @@ app.get('/goodbye', function(req, res) {
 Stop and run the _app.js_. You can see your new methods here:
 
 http://localhost:3000/hello
+
 http://localhost:3000/goodbye
