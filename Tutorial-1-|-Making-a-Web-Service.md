@@ -131,7 +131,9 @@ app.get('/', function(req, res) {
 */
 ```
 
-The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression.
+The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression. 
+
+The _get_ function takes two parameters called the _path_ and the _callback_ in that order. The _callback_ is a function we design function. The _req_ parameter means request and _res_ parameter means response. The [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) parameters are passed to our function by express.js whether we need them or not.
 
 ## Extending the web service
 
