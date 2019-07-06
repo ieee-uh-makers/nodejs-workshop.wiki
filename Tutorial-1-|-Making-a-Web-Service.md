@@ -153,8 +153,19 @@ app.get('/goodbye', function(req, res) {
 });
 ```
 
-Stop and run the _app.js_. You can see your new methods here:
+Change the '/' GET method to this:
+```
+app.get('/', function(req, res) { 
+  res.send('Welcome to our web service!') 
+});
+```
+
+Stop and run the _app.js_. You can see your new GET methods here:
 
 http://localhost:3000/hello
 
 http://localhost:3000/goodbye
+
+## Conclusion
+
+We created a web service with _/hello_ and _/goodbye_ GET methods. In the next tutorial we'll learn how to extend the web service with methods that saves information to a database.
