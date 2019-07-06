@@ -132,3 +132,17 @@ app.get('/', function(req, res) {
 ```
 
 The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression.
+
+## Extending the web service
+
+Let's extend the web service with two methods called _/hello_ and _/goodbye_. At the bottom of app.js, add this lines:
+
+```js
+app.get('/hello', function(req, res) { 
+  res.send('Hello World!') 
+});
+
+app.get('/goodbye', function(req, res) { 
+  res.send('Goodbye!') 
+});
+```
