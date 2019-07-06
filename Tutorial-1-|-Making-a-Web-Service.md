@@ -168,4 +168,4 @@ http://localhost:3000/goodbye
 
 ## Conclusion
 
-We created a web service with _/hello_ and _/goodbye_ GET methods. In the next tutorial we'll learn how to extend the web service with methods that saves information to a database.
+We created a web service with _/hello_ and _/goodbye_ GET methods. In the next tutorial we'll learn how to extend the web service with methods that read and write to a database.
