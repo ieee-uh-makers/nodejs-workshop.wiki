@@ -129,4 +129,4 @@ app.get('/', function(req, res) { res.send('Hello World!') });
 */
 ```
 
-The line uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a (function)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function] expression.
+The line uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression.
