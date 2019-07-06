@@ -121,4 +121,12 @@ This line sets up the app to listen for a HTTP [GET](https://en.wikipedia.org/wi
 
 ```js
 app.get('/', (req, res) => res.send('Hello World!'));
+
+/* this line also does the same thing */
+
+/*
+app.get('/', function(req, res) { res.send('Hello World!') });
+*/
 ```
+
+The line uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a (function)[https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function] expression.
