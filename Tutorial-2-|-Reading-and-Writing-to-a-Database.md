@@ -10,7 +10,7 @@ In the _node_modules_ folder of your project, you should see a _sqlite3_ folder.
 
 ## Designing the Database
 
-Lets design an app that lists members in UH Makers. To make the app, we'll need to design a database. Our database will have a _members_ table with test data in it.
+Lets design an app that lists members in UH Makers. To make the app, we'll need to design a database. Our database will have a _members_ table with test data as shown below:
 
 ### members
 
@@ -19,3 +19,7 @@ Lets design an app that lists members in UH Makers. To make the app, we'll need 
 | 1| Clark | clark@uh.edu |
 | 2 | Goku | goku@uh.edu |
 | 3 | Saitama | saitama@uh.edu |
+
+## Creating the Database
+
+Lets create a [class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
