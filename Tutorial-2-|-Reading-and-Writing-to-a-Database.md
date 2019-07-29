@@ -10,7 +10,7 @@ In the _node_modules_ folder of your project, you should see a _sqlite3_ folder.
 
 ## Designing the Database
 
-Lets design an app that lists members in UH Makers and what courses each one has took. To make the app, we'll need the design a database. Our database will _members_ table, _memberCourses_ table and a _courses_ table. Our tables will have test data in it.
+Lets design an app that lists members in UH Makers and what courses each one has took. To make the app, we'll need the design a database. Our database will a _members_ table, a _memberCourses_ table and a _courses_ table. Our tables will have test data in it.
 
 ### members
 
