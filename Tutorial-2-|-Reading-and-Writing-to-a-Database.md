@@ -22,9 +22,10 @@ Lets design an app that lists members in UH Makers. To make the app, we'll need 
 
 ## Creating the Database
 
-Lets create a [module](https://nodejs.org/api/modules.html) that has functions for creating and managing the database. The module will mainly manage the _members_ table. If we extend the database with new tables, we want to create new modules to manage those tables. Modules that interact with the database are called Database Access Objects (DAO). These objects can implement [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns).
+Lets create a [module](https://nodejs.org/api/modules.html) that has functions for creating and managing the database. The module will mainly manage the _members_ table. If we extend the database with new tables, we want to create new modules to manage those tables. This implements [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns). Modules that interact with the database are called Database Access Objects (DAO).
 
-Create a file called MembersDao
+Create a file called MembersDao.js in the root of the project folder.
+
 
 
 
