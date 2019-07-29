@@ -19,16 +19,3 @@ Lets design an app that lists members in UH Makers and what courses each one has
 | 1| Clark | clark@uh.edu |
 | 2 | Goku | goku@uh.edu |
 | 3 | Saitama | saitama@uh.edu |
-
-### memberCourses
-
-| memberId | courseId | courseName | isCompleted |
-| - | - | - | - |
-
-### courses
-
-| id | name |
-| - | - |
-| 1 | Raspberry Pi  |
-| 2 | Arduino |
-| 3 |  |
