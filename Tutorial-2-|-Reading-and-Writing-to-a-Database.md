@@ -22,5 +22,7 @@ Lets design an app that lists members in UH Makers. To make the app, we'll need 
 
 ## Creating the Database
 
-Lets create a [class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) that has [methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions) for creating and managing the database. The class will mainly manage the _members_ table. If we extend the database with new tables, new classes will be created to manage those tables. This implements [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns).
+Lets create a [class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) that has [methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions) for creating and managing the database. The class will mainly manage the _members_ table. If we extend the database with new tables, new classes will be created to manage those tables. Classes that interact with the database are called Database Access Objects (DAO). These objects can implement [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns).
+
+
 
