@@ -22,4 +22,4 @@ Lets design an app that lists members in UH Makers. To make the app, we'll need 
 
 ## Creating the Database
 
-Lets create a [class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+Lets create a [class](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes) that has [methods](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Method_definitions) for creating and managing the database. The code for managing the database can get very long if we extend the database with more tables in the future so we will name the class after the members table and make the class primarily responsible for that table.
