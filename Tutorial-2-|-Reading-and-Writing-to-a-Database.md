@@ -52,7 +52,7 @@ module.exports.createDatabase();
 module.exports.reateTable();
 ```
 
-In this file we create two functions called _createDatabase_ and _createTable_ and assign it to a magic variable called _module.exports_. Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module file - like _sqlite3_, _dbFilePath_, and _db_ above.
+In this file we create two functions called _createDatabase_ and _createTable_ and assign it to a magic variable called _module.exports_. Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties.
 
 We use the _sqlite3.Database_ function to connect to the database. The function takes two parameters - the _dbFilePath_ and an error handling function that uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) syntax. The database The function returns a connection that's stored in _db_.
 
