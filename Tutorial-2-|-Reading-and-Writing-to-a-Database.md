@@ -31,7 +31,7 @@ let sqlite3 = require("sqlite3");
 let dbFilePath = "db.sqlite";
 let db = null;
 
-module.exports.createDatabase = function() {
+function createDatabase() {
     db = new sqlite3.Database(dbFilePath, (err) => {
         if (err) {
             console.log('Could not connect to database', err)
@@ -41,16 +41,18 @@ module.exports.createDatabase = function() {
     })
 };
 
-module.exports.createTable = function() {
+function createTable() {
     let sql = `
     CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT)`;
 };
 
-module.exports.createDatabase();
-module.exports.createTable();
+module.exports = createDatabase;
+module.export = createTable;
 ```
+
+In this file we create two functions called _createDatabase_ and _createTable_ and assign it to a magic variable called _module.exports_. Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module.
 
 We use the _sqlite3.Database_ function to connect to the database file specified in the _dbFilePath_ variable.
 
