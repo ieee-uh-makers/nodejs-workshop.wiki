@@ -28,9 +28,7 @@ Create a file called MembersDao.js in the root of the project folder with the fo
 
 ```js
 let sqlite3 = require("sqlite3");
-
 let dbFilePath = "db.sqlite";
-
 let db = null;
 
 module.exports.createDatabase = function() {
