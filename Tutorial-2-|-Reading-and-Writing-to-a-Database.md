@@ -224,7 +224,7 @@ We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databasealls
 
 ## Updating Data
 
-Let's add a _update_ function to _MemberDao.js_ to let us update a member in the database. In _MemberDao.js, add the lines below:
+Let's add a _update_ function to _MemberDao.js_ to let us update a member in the database. In _MemberDao.js_, add the lines below:
 
 ```js
 module.exports.update = function(id, name) {
