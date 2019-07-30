@@ -177,15 +177,13 @@ module.exports.find = function(id) {
     let params = [id];
 
     let promise = new Promise(function(resolve, reject) {
-        db.run(sql, params, function (err) {
+        db.get(sql, params, function (err, row) {
             if (err) {
                 console.log('Error running sql ' + sql);
                 console.log(err);
                 reject(err);
             } else {
-                let result = { id: this.lastID };
-
-                resolve(result)
+                resolve(row)
             }
         });
     });
@@ -194,8 +192,30 @@ module.exports.find = function(id) {
 };
 ```
 
+We use the [db.get](https://github.com/mapbox/node-sqlite3/wiki/API#databasegetsql-param--callback) function to select one row from the _sql_ results and discard the rest. Since we designed our _sql_ code to get one result, no other results will be discarded.
+
+Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ parameter is the row we selected. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code.
+
 Let's also a _findAll_ function to _MemberDao.js_ to let us select all the members in the database. In _MemberDao.js, add the lines below:
 
 ```js
+module.exports.findAll = function() {
+    let sql = 'SELECT * FROM members';
 
+    let params = [];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.all(sql, params, function (err, rows) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve(rows)
+            }
+        });
+    });
+
+    return promise;
+};
 ```
