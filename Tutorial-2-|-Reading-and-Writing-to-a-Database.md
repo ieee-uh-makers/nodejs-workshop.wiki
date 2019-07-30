@@ -46,17 +46,39 @@ module.exports.createTable = function() {
     CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT)`;
+
+    let params = [];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                let result = "Success!";
+
+                resolve(result);
+            }
+        });
+    });
+
+    return promise;
 };
 
 module.exports.createDatabase();
 module.exports.createTable();
 ```
 
-In this file we create two functions called _createDatabase_ and _createTable_. We assign these functions to a magic variable called _module.exports_. Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
+In this file we create two functions called _createDatabase_ and _createTable_. We assign these functions to a magic variable called _module.exports_.
 
-We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function stores the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection in _db_.
+Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
 
-The lines
+We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
+
+The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function for running SQL code. The _createTable_ function needs the _run_ function to work. Creating complicated logic with the _run_ function can get messy because it requires you to write asynchronous code. We want to use [Promises](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098) to keep this code neat.
+
+In the _createTable_ function, we create
 
 ```js
 module.exports.createDatabase();
