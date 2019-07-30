@@ -248,4 +248,4 @@ module.exports.update = function(id, name) {
 };
 ```
 
-Our _update_ function takes the member _id_ and _name_ as parameters, and returns a Promise. We use _reject_ to update the status of the promise and set and error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result. Our _sql_ code uses two placeholders so our _params_ array has two items in it for _id_ and _name_. The order of the items matter.
+Our _update_ function takes the member _id_ and _name_ as parameters, and returns a Promise. We use _reject_ to update the status of the promise and set and error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result. Our _sql_ code has two placeholders so our _params_ array has two items in it for _id_ and _name_. The order of the items matter.
