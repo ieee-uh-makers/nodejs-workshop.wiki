@@ -194,7 +194,7 @@ module.exports.find = function(id) {
 
 We use the [db.get](https://github.com/mapbox/node-sqlite3/wiki/API#databasegetsql-param--callback) function to select one row from the _sql_ results and discard the rest. Since we designed our _sql_ code to get one result, no other results will be discarded.
 
-Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ parameter is the row we selected. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code. We use _resolve_ to set the status of the promise and set _row_ as the result.
+Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ is an object and is our _sql_ result. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code. We use _resolve_ to set the status of the promise and set the _row_ as the result.
 
 Let's also a _findAll_ function to _MemberDao.js_ to let us select all the members in the database. In _MemberDao.js, add the lines below:
 
@@ -219,3 +219,5 @@ module.exports.findAll = function() {
     return promise;
 };
 ```
+
+We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databaseallsql-param--callback) function to select all rows from the _sql_ results. In the code above, _rows_ is an array of objects and is our _sql_ results. We use _resolve_ to set the status of the promise and set _rows_ as the result.
