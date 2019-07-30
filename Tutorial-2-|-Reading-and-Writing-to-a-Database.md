@@ -129,6 +129,7 @@ Test your changes by running _app.js_ in WebStorm. You should see no errors in t
 Let's add an _insert_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
 
 ```js
+module.exports.insert = function(name) {
     let sql = 'INSERT INTO members (name) VALUES (?)';
 
     let params = [name];
@@ -140,13 +141,20 @@ Let's add an _insert_ function to _MemberDao.js_. In _MemberDao.js_, add the lin
                 console.log(err);
                 reject(err);
             } else {
-                resolve({ id: this.lastID })
+                let result = { id: this.lastID };
+
+                resolve(result)
             }
         });
     });
 
     return promise;
+};
 ```
+
+Notice the '?' symbol in the _sql_ code. These symbols are known to the _sqlite3_ module as placeholders. We fill in the placeholders using the _params_ array. In the code above, we only have one place holder so the _params_ array only has one item. We pass this array to _db.run_.
+
+Like _createTable_, this function also returns a promise. Notice _resolve_ is passed an object instead of a string. The object has an id property which gets set to _this.lastID_. The value of _this.lastID_ is the latest id inserted into the database. The value is automatically set by the _sqlite3_ module. Accessing _this.lastID_ only makes sense when you're writing code inside the _error_ callback function.
 
 Let's also add an _insertTestData_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
 
