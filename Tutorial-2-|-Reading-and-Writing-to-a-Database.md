@@ -221,3 +221,31 @@ module.exports.findAll = function() {
 ```
 
 We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databaseallsql-param--callback) function to select all rows from the _sql_ results. In the code above, _rows_ is an array of objects and is our _sql_ results. We use _resolve_ to set the status of the promise and set _rows_ as the result.
+
+## Updating Data
+
+Let's add a _update_ function to _MemberDao.js_ to let us update a member in the database. In _MemberDao.js, add the lines below:
+
+```js
+module.exports.update = function(id, name) {
+    let sql = 'UPDATE members SET name = ? WHERE id = ?';
+
+    let params = [];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve(id)
+            }
+        });
+    });
+
+    return promise;
+};
+```
+
+Our _update_ function takes the member _id_ and _name_ as parameters, and returns a Promise. We use _reject_ to update the status of the promise and set and error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result. Our _sql_ code uses two placeholders so our _params_ array has two items in it for _id_ and _name_. The order of the items matter.
