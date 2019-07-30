@@ -168,10 +168,34 @@ module.exports.insertTestData = function(name) {
 
 ## Selecting Data
 
-Let's add a _find_ function to _MemberDao.js_ to let us select data. In _MemberDao.js, add the lines below:
+Let's add a _find_ function to _MemberDao.js_ to let us select a member from the database. In _MemberDao.js, add the lines below:
 
 ```js
-module.exports.insert = function(name) {
+module.exports.find = function(id) {
+    let sql = 'SELECT * FROM members WHERE name = ?';
 
-}
+    let params = [id];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                let result = { id: this.lastID };
+
+                resolve(result)
+            }
+        });
+    });
+
+    return promise;
+};
+```
+
+Let's also a _findAll_ function to _MemberDao.js_ to let us select all the members in the database. In _MemberDao.js, add the lines below:
+
+```js
+
 ```
