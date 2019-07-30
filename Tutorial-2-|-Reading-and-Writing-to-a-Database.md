@@ -81,7 +81,7 @@ The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/A
 
 In the _createTable_ function, we create a Promise that takes an _executor_ function as a parameter. The _executor_ function expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
 
-In the _executor_ function, we create the table using _db.run_ function. The _db.run_ function takes our _sql_ code, a _params_ array, and an _error_ callback function as parameters. The _sqlite3_ module calls our _error_ callback function after running our _sql_ code. Notice we use _resolve_ and _reject_ to set the status of the Promise and pass information about the status. At the end of _createTable_ we return the promise.
+In the _executor_ function, we create the table using _db.run_ function. The _db.run_ function takes our _sql_ code, a _params_ array, and an _error_ callback function as parameters. The _sqlite3_ module calls our _error_ callback function after running our _sql_ code. Notice we use _resolve_ and _reject_ to set the status of the Promise and set a string variable as the result. At the end of _createTable_ we return the promise.
 
 The Promise system allows us test the results of _createTable_ in our main code like so:
 
@@ -194,7 +194,7 @@ module.exports.find = function(id) {
 
 We use the [db.get](https://github.com/mapbox/node-sqlite3/wiki/API#databasegetsql-param--callback) function to select one row from the _sql_ results and discard the rest. Since we designed our _sql_ code to get one result, no other results will be discarded.
 
-Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ parameter is the row we selected. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code.
+Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ parameter is the row we selected. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code. We use _resolve_ to set the status of the promise and set _row_ as the result.
 
 Let's also a _findAll_ function to _MemberDao.js_ to let us select all the members in the database. In _MemberDao.js, add the lines below:
 
