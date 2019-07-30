@@ -77,13 +77,15 @@ module.exports.createTable = function() {
 };
 ```
 
-The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function for running SQL code. Creating complicated logic with the _run_ function can get messy because it requires you to implement asynchronous code using callback functions. We want to use the [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098) system built into Node.js to keep this code neat.
+Our _createTable_ function takes no parameters and returns a [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). We use reject to update the status of the promise and set an error as the result. We use resolve to update the status of the promise and sets an object as the result.
 
-In the _createTable_ function, we create a Promise that takes an _executor_ function as a parameter. The _executor_ function expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
+We want to use Promises because using the _sqlite3_ module often requires us to write asynchronous code and promises can make that code [neater](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). Asynchronous code is typically implemented with callback functions. While this code can have a tremendous speed advantage over synchronous code, the code be clumsy to write without promises. In this tutorial, we'll be integrating the results of our callback functions into promises. We want to use the promise system to implement sequential logic easier.
 
-In the _executor_ function, we create the table using _db.run_ function. The _db.run_ function takes our _sql_ code, a _params_ array, and an _error_ callback function as parameters. The _sqlite3_ module calls our _error_ callback function after running our _sql_ code. Notice we use _resolve_ and _reject_ to set the status of the Promise and set a string variable as the result. At the end of _createTable_ we return the promise.
+In the _createTable_ function, we create a Promise that takes an _executor_ callback function as a parameter. The _executor_ expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
 
-The Promise system allows us test the results of _createTable_ in our main code like so:
+In the _executor_, we create the table using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function. The _db.run_ function takes our _sql_ code, a _params_ array, and a callback function as parameters. The _sqlite3_ module runs our callback function after running our _sql_ code. 
+
+The Promise system allows us to obtain the results of _createTable_ in our main code like so:
 
 ```js
 const MemberDao = require('./MemberDao.js');
@@ -92,16 +94,16 @@ MemberDao.createTable()
     .catch(function(result) { console.log(result); }); // prints an error from sqlite3
 ```
 
-Promises - like the one returned by _createTable_ - allow [promise chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#Chaining) using _then_ and _catch_ functions.
+Above, we use the _then_ and _catch_ functions built into Promises to create a [promise chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#Chaining) and implement sequential logic.
 
-We want the database to be created automatically when the this module is loaded. In the _MemberDao.js_ file, add the lines below:
+Let's create the database automatically when our module is loaded. In the _MemberDao.js_ file, add the lines below:
 
 ```js
 module.exports.createDatabase();
 module.exports.createTable();
 ```
 
-We want the database created when the app starts. In the app.js file, _require_ the module as shown below:
+Let's also have the database created when our app starts. In the app.js file, _require_ the module as shown below:
 
 ```js
 const express = require('express');
