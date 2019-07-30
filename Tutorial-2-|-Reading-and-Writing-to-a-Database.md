@@ -64,3 +64,57 @@ module.exports.createTable();
 ```
 
 automatically call _createDatabase_ and _createTable_ when our module is loaded.
+
+In the app.js file, _require_ the module as shown below:
+
+```js
+const express = require('express');
+const app = express();
+const port = 3000;
+const MemberDao = require('./MemberDao.js');
+
+app.get('/', (req, res) => res.send('Hello World!'));
+
+app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+
+app.get('/hello', function(req, res) {
+    res.send('Hello World!')
+});
+
+app.get('/goodbye', function(req, res) {
+    res.send('Goodbye!')
+});
+```
+
+Test your changes by running app.js in WebStorm. You should see no errors in the terminal and a db.sqlite file created in the project folder.
+
+## Inserting Data
+
+Let's add an _insert_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
+
+```js
+module.exports.insert = function() {
+let sql = 'INSERT INTO members (name) VALUES (?)';
+
+      this.db.run(sql, params, function (err) {
+        if (err) {
+          console.log('Error running sql ' + sql)
+          console.log(err)
+          reject(err)
+        } else {
+          resolve({ id: this.lastID })
+        }
+      })
+};
+```
+
+Let's also add an _insertTestData_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
+
+```js
+module.exports.insertTestData = function() {
+    let sql = `
+    CREATE TABLE IF NOT EXISTS members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT)`;
+};
+```
