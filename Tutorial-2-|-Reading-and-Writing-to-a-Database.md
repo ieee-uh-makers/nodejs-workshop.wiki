@@ -152,6 +152,8 @@ module.exports.insert = function(name) {
 };
 ```
 
+Our _insert_ function takes a _name_ parameter and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and sets an object as the result.
+
 Notice the '?' symbol in the _sql_ code. These symbols are known to the _sqlite3_ module as placeholders. We fill in the placeholders using the _params_ array. In the code above, we only have one place holder so the _params_ array only has one item. We pass this array to _db.run_.
 
 Like _createTable_, this function also returns a promise. Notice _resolve_ is passed an object instead of a string. The object has an id property which gets set to _this.lastID_. The value of _this.lastID_ is the latest id inserted into the database. The value is automatically set by the _sqlite3_ module. Accessing _this.lastID_ only makes sense when you're writing code inside the _error_ callback function.
@@ -159,7 +161,7 @@ Like _createTable_, this function also returns a promise. Notice _resolve_ is pa
 Let's also add an _insertTestData_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
 
 ```js
-module.exports.insertTestData = function(name) {
+module.exports.insertTestData = function() {
     module.exports.insert("Clark");
     module.exports.insert("Goku");
     module.exports.insert("Saitama");
@@ -192,9 +194,11 @@ module.exports.find = function(id) {
 };
 ```
 
+Our _find_ function takes an id parameter and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set _row_ as the result.
+
 We use the [db.get](https://github.com/mapbox/node-sqlite3/wiki/API#databasegetsql-param--callback) function to select one row from the _sql_ results and discard the rest. Since we designed our _sql_ code to get one result, no other results will be discarded.
 
-Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ is an object and is our _sql_ result. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code. We use _resolve_ to set the status of the promise and set the _row_ as the result.
+Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ is an object and is our _sql_ result. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code.
 
 Let's also a _findAll_ function to _MemberDao.js_ to let us select all the members in the database. In _MemberDao.js, add the lines below:
 
@@ -220,7 +224,9 @@ module.exports.findAll = function() {
 };
 ```
 
-We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databaseallsql-param--callback) function to select all rows from the _sql_ results. In the code above, _rows_ is an array of objects and is our _sql_ results. We use _resolve_ to set the status of the promise and set _rows_ as the result.
+Our _findAll_ function takes no parameters and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set _rows_ as the result.
+
+We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databaseallsql-param--callback) function to select all rows from the _sql_ results. In the code above, _rows_ is an array of objects and is our _sql_ results.
 
 ## Updating Data
 
