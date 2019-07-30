@@ -165,3 +165,13 @@ module.exports.insertTestData = function(name) {
     module.exports.insert("Saitama");
 };
 ```
+
+## Selecting Data
+
+Let's add a _find_ function to _MemberDao.js_ to let us select data. In _MemberDao.js, add the lines below:
+
+```js
+module.exports.insert = function(name) {
+
+}
+```
