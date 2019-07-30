@@ -76,9 +76,11 @@ Using _module.exports_ in your code only makes sense if you're designing the fil
 
 We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
 
-The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function for running SQL code. The _createTable_ function needs the _run_ function to work. Creating complicated logic with the _run_ function can get messy because it requires you to write asynchronous code. We want to use [Promises](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098) to keep this code neat.
+The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function for running SQL code. The _createTable_ function needs the _run_ function to work. Creating complicated logic with the _run_ function can get messy because it requires you to implement asynchronous code using callback functions. We want to use [Promises](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098) to keep this code neat.
 
-In the _createTable_ function, we create
+In the _createTable_ function, we create a Promise that takes an _executor_ function as a parameter. The _executor_ function expects expects two parameters called _resolve_ and _reject_. The Promise system provides the parameters for us. In the _executor_ function, we create the table using _db.run_ function. The _db.run_ function takes our _sql_ code, a _params_ array, and a callback function as parameters.
+
+The lines
 
 ```js
 module.exports.createDatabase();
@@ -108,7 +110,7 @@ app.get('/goodbye', function(req, res) {
 });
 ```
 
-Test your changes by running app.js in WebStorm. You should see no errors in the terminal and a db.sqlite file created in the project folder.
+Test your changes by running _app.js_ in WebStorm. You should see no errors in the terminal and a _db.sqlite_ file created in the project folder.
 
 ## Inserting Data
 
