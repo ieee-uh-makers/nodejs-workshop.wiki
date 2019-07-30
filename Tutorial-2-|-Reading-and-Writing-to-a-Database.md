@@ -261,7 +261,7 @@ Our _update_ function takes the member _id_ and _name_ as parameters, and return
 Let's add a _remove_ function to _MemberDao.js_ to let us delete a member in the database. In _MemberDao.js_, add the lines below:
 
 ```js
-module.exports.remove = function(id, name) {
+module.exports.remove = function(id) {
     let sql = 'DELETE FROM members WHERE id = ?';
 
     let params = [id];
