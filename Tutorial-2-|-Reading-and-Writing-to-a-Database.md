@@ -40,7 +40,17 @@ module.exports.createDatabase = function() {
         }
     })
 };
+```
 
+In this file we create two functions called _createDatabase_ and _createTable_. We assign these functions to a magic variable called _module.exports_.
+
+Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
+
+We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
+
+Let's add a function to create a database. In _MemberDao.js_, add the following lines:
+
+```js
 module.exports.createTable = function() {
     let sql = `
     CREATE TABLE IF NOT EXISTS members (
@@ -65,31 +75,20 @@ module.exports.createTable = function() {
 
     return promise;
 };
-
-module.exports.createDatabase();
-module.exports.createTable();
 ```
-
-In this file we create two functions called _createDatabase_ and _createTable_. We assign these functions to a magic variable called _module.exports_.
-
-Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
-
-We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
 
 The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function for running SQL code. The _createTable_ function needs the _run_ function to work. Creating complicated logic with the _run_ function can get messy because it requires you to implement asynchronous code using callback functions. We want to use [Promises](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098) to keep this code neat.
 
 In the _createTable_ function, we create a Promise that takes an _executor_ function as a parameter. The _executor_ function expects expects two parameters called _resolve_ and _reject_. The Promise system provides the parameters for us. In the _executor_ function, we create the table using _db.run_ function. The _db.run_ function takes our _sql_ code, a _params_ array, and an _error_ callback function as parameters. The _sqlite3_ module calls our _error_ callback function after running our _sql_ code. Notice we use _resolve_ and _reject_ to set the status of the Promise and hold information about the status.
 
-The lines
+We want the database to be created automatically when the this module is loaded. In the _MemberDao.js_ file, add the lines below:
 
 ```js
 module.exports.createDatabase();
 module.exports.createTable();
 ```
 
-automatically call _createDatabase_ and _createTable_ when our module is loaded.
-
-In the app.js file, _require_ the module as shown below:
+We want the database created when the app starts. In the app.js file, _require_ the module as shown below:
 
 ```js
 const express = require('express');
