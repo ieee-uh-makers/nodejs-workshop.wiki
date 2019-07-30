@@ -54,7 +54,7 @@ module.exports.createTable();
 
 In this file we create two functions called _createDatabase_ and _createTable_. We assign these functions to a magic variable called _module.exports_. Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
 
-We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ stores the database connection in _db_.
+We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function stores the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection in _db_.
 
 The lines
 
@@ -93,28 +93,31 @@ Test your changes by running app.js in WebStorm. You should see no errors in the
 Let's add an _insert_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
 
 ```js
-module.exports.insert = function() {
-let sql = 'INSERT INTO members (name) VALUES (?)';
+    let sql = 'INSERT INTO members (name) VALUES (?)';
 
-      this.db.run(sql, params, function (err) {
-        if (err) {
-          console.log('Error running sql ' + sql)
-          console.log(err)
-          reject(err)
-        } else {
-          resolve({ id: this.lastID })
-        }
-      })
-};
+    let params = [name];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve({ id: this.lastID })
+            }
+        });
+    });
+
+    return promise;
 ```
 
 Let's also add an _insertTestData_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
 
 ```js
-module.exports.insertTestData = function() {
-    let sql = `
-    CREATE TABLE IF NOT EXISTS members (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT)`;
+module.exports.insertTestData = function(name) {
+    module.exports.insert("Clark");
+    module.exports.insert("Goku");
+    module.exports.insert("Saitama");
 };
 ```
