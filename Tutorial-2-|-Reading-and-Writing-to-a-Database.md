@@ -77,7 +77,7 @@ module.exports.createTable = function() {
 };
 ```
 
-The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function for running SQL code. The _createTable_ function needs the _run_ function to work. Creating complicated logic with the _run_ function can get messy because it requires you to implement asynchronous code using callback functions. We want to use the [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098) system built into Node.js to keep this code neat.
+The _db_ object provides the [run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function for running SQL code. Creating complicated logic with the _run_ function can get messy because it requires you to implement asynchronous code using callback functions. We want to use the [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098) system built into Node.js to keep this code neat.
 
 In the _createTable_ function, we create a Promise that takes an _executor_ function as a parameter. The _executor_ function expects expects two parameters called _resolve_ and _reject_. The Promise system provides the parameters for us. In the _executor_ function, we create the table using _db.run_ function. The _db.run_ function takes our _sql_ code, a _params_ array, and an _error_ callback function as parameters. The _sqlite3_ module calls our _error_ callback function after running our _sql_ code. Notice we use _resolve_ and _reject_ to set the status of the Promise and pass information about the status. At the end of _createTable_ we return the promise.
 
