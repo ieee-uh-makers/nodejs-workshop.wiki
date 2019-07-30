@@ -92,7 +92,7 @@ MemberDao.createTable()
     .catch(function(result) { console.log(result); }); // prints an error from sqlite3
 ```
 
-Promises - like the one returned by _createTable_ - feature [promise chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#Chaining) using _then_ and _catch_ functions.
+Promises - like the one returned by _createTable_ - allow [promise chaining](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#Chaining) using _then_ and _catch_ functions.
 
 We want the database to be created automatically when the this module is loaded. In the _MemberDao.js_ file, add the lines below:
 
