@@ -248,4 +248,32 @@ module.exports.update = function(id, name) {
 };
 ```
 
-Our _update_ function takes the member _id_ and _name_ as parameters, and returns a Promise. We use _reject_ to update the status of the promise and set and error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result. Our _sql_ code has two placeholders so our _params_ array has two items which are _id_ and _name_. The order of the items matter.
+Our _update_ function takes the member _id_ and _name_ as parameters, and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result. Our _sql_ code has two placeholders so our _params_ array has two items which are _id_ and _name_. The order of the items matter.
+
+## Deleting Data
+
+Let's add a _remove_ function to _MemberDao.js_ to let us delete a member in the database. In _MemberDao.js_, add the lines below:
+
+```js
+module.exports.remove = function(id, name) {
+    let sql = 'DELETE FROM members WHERE id = ?';
+
+    let params = [id];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve(id)
+            }
+        });
+    });
+
+    return promise;
+};
+```
+
+Our _remove_ function takes the member _id_ as a parameter and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result.
