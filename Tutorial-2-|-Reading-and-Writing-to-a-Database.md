@@ -403,7 +403,11 @@ module.exports.remove = function(id) {
                 console.log(err);
                 reject(err);
             } else {
-                resolve(id)
+                let result = {
+                    id: id
+                };
+
+                resolve(result)
             }
         });
     });
