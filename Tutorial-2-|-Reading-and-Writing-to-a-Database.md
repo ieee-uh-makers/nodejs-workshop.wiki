@@ -24,7 +24,7 @@ Design an app that lists members in UH Makers. The design will involve designing
 | 2 | Goku | goku@uh.edu |
 | 3 | Saitama | saitama@uh.edu |
 
-The database admin has given you the _sql_ code below for this:
+The database admin has given you the _sql_ code for this below:
 
 ```sql
 CREATE TABLE IF NOT EXISTS members (
