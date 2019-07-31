@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS members (
     )`
 ```
 
-You will use the _sql_ in _Creating the Database_.
+You will use the _sql_ later in _Creating the Table_.
 
 ## Creating the Database
 
@@ -74,6 +74,8 @@ module.exports.createDatabase = function() {
 Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what you're doing above. Properties you assign to _module.exports_ can be read, written, or called by code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module.
 
 The _sqlite3.Database_ function creates a connection to the database. The function takes _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
+
+## Creating the Table
 
 Add a _createTable_ function to _MemberDao.js_ that takes no parameters and returns a [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). The function should perform the following actions:
 
