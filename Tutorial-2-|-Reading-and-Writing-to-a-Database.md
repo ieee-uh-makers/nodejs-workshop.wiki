@@ -571,7 +571,12 @@ module.exports.update = function(id, name) {
                 console.log(err);
                 reject(err);
             } else {
-                resolve(id)
+                let result = {
+                    id: id,
+                    name: name
+                };
+
+                resolve(result)
             }
         });
     });
@@ -591,13 +596,18 @@ module.exports.remove = function(id) {
                 console.log(err);
                 reject(err);
             } else {
-                resolve(id)
+                let result = {
+                    id: id
+                };
+
+                resolve(result)
             }
         });
     });
 
     return promise;
 };
+
 ```
   </p>
 </details>
