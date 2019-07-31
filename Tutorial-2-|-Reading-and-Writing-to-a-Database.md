@@ -1,5 +1,7 @@
 # Reading and Writing to a Database
 
+We created a web service with /hello and /goodbye GET methods. In this tutorial extend the web service with methods that read and write to a database.
+
 ## Setup
 
 Install SQLite using the npm command. You may use the WebStorm terminal for this.
