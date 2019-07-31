@@ -83,6 +83,8 @@ Add a _createTable_ function to _MemberDao.js_ that takes no parameters and retu
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a success message as the reason.
 
+The function should be assigned to _module.exports_.
+
 The _createTable_ function should look like this:
 
 ```js
@@ -184,7 +186,9 @@ The database admin has provided the _sql_ code for adding a member below:
 INSERT INTO members (name) VALUES (?)
 ```
 
-The '?' symbol is known to the _sqlite3_ module as placeholders. Your function fill in the placeholder above with the member's name.
+The '?' symbol is known to the _sqlite3_ module as placeholders. Your function must fill in the placeholder above with the member's name.
+
+The function should be assigned to _module.exports_.
 
 The _insert_ function should look like this:
 
@@ -216,7 +220,9 @@ In the code above, the _params_ array is used to fill in the placeholder in the 
 
 The _id_ for the _member object_ is obtained from _this.lastID_. The value of _this.lastID_ is the latest id inserted into the database. The value is automatically set by the _sqlite3_ module. Accessing _this.lastID_ only makes sense when you're writing code inside the callback function defined in the third parameter of _db.run_.
 
-Next, add an _insertTestData_ function to _MemberDao.js_ that takes no parameters and returns no value. The function should populate the _members_ table with the test data discussed in _Designing the Database_. The function should look like this:
+Next, add an _insertTestData_ function to _MemberDao.js_ that takes no parameters and returns no value. The function should populate the _members_ table with the test data discussed in _Designing the Database_. The function should be assigned to _module.exports_.
+
+The function should look like this:
 
 ```js
 module.exports.insertTestData = function() {
@@ -232,6 +238,14 @@ Add a _find_ function to _MemberDao.js_ that takes the member _id_ as a paramete
 
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a _row_ object as the reason where _row_ is the member we want to select
+
+The database admin has given you the _sql_ code to select a member from the database below:
+
+```sql
+SELECT * FROM members WHERE name = ?
+```
+
+The function should be assigned to _module.exports_.
 
 The _find_ function should look like this:
 
