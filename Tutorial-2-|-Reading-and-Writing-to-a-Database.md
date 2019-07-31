@@ -297,7 +297,7 @@ Your app should look like the code below.
 
 ```js
 sample 1
-```js
+```
   </p>
 </details>
 
@@ -307,6 +307,6 @@ sample 1
 
 ```js
 sample 2
-```js
+```
   </p>
 </details>
