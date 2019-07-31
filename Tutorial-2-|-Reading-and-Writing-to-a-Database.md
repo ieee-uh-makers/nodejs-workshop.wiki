@@ -62,11 +62,11 @@ module.exports.createDatabase = function() {
 
 Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what you're doing above. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
 
-The _sqlite3.Database_ function creates a connection to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
+The _sqlite3.Database_ function creates a connection to the database. The function takes _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
 
 Add a _createTable_ function to _MemberDao.js_ that takes no parameters and returns a [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). The function should perform the following actions:
 
-* create the _members_ table discussed earlier
+* create the _members_ table discussed earlier using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback)
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a success message as the reason.
 
@@ -100,31 +100,32 @@ module.exports.createTable = function() {
 };
 ```
 
-You want to use Promises because when we use the _sqlite3_ module we often have to write asynchronous code and promises can make that code [neater](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). Asynchronous code is typically implemented with callback functions. Asynchronous code, compared to synchronous code, does not [block](https://nodejs.org/de/docs/guides/blocking-vs-non-blocking/) your whole app from running while the code is being evaluated. This code can give your app a tremendous speed advantage but it can be clumsy to write without promises. In this tutorial, we'll be integrating the results of our callback functions into promises. We want to use the promise system to implement sequential logic easier.
+You want to use Promises because using the _sqlite3_ module often requires you to write asynchronous code that is characteristically messy to read. Promises can make that code [neater](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). Asynchronous code is typically implemented with callback functions. Asynchronous code, compared to synchronous code, does not [block](https://nodejs.org/de/docs/guides/blocking-vs-non-blocking/) your whole app from running while the code is being evaluated. This code can give your app a tremendous speed advantage but it can be clumsy to write without promises. In this tutorial, you'll be integrating the results of the callback functions into promises. You want to use the promise system so sequential logic can be implemented easier.
 
-In the _createTable_ function, we create a Promise that takes an _executor_ callback function as a parameter. The _executor_ expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
+The promise above that takes an _executor_ callback function as a parameter. The _executor_ expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
 
-In the _executor_, we create the table using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback) function. The _db.run_ function takes our _sql_ code, a _params_ array, and a callback function as parameters. The _sqlite3_ module runs our callback function after running our _sql_ code. 
+In the _executor_, the _db.run_ function takes the _sql_ code, an empty _params_ array, and a callback function as parameters. The _sqlite3_ module runs your callback function after running the _sql_ code. The _resolve_ and _reject_ parameters are used to update the status of the promise and give a reason for the status. The reason can be an integer, a string, an array, or object.
 
-The Promise system allows us to obtain the results of _createTable_ in our main code like so:
+Promises lets us write sequential logic and error handling like so:
 
 ```js
 const MemberDao = require('./MemberDao.js');
+
 MemberDao.createTable()
     .then(function(result) { console.log(result); }) // prints "Success!"
     .catch(function(result) { console.log(result); }); // prints an error from sqlite3
 ```
 
-Above, we use the _then_ and _catch_ functions built into Promises to create a [promise chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#Chaining) and implement sequential logic.
+Above, the sequential logic and error handling are implemented using a [promise chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#Chaining) of _then_ and _catch_ functions.
 
-Let's create the database automatically when our module is loaded. In the _MemberDao.js_ file, add the lines below:
+Create the database and _members_ table automatically when the _MemberDao.js_ module is loaded. In the _MemberDao.js_ file, add lines like this:
 
 ```js
 module.exports.createDatabase();
 module.exports.createTable();
 ```
 
-Let's also have the database created when our app starts. In the app.js file, _require_ the module as shown below:
+Make the database created when your app starts. In the app.js file, _require_ the module like this:
 
 ```js
 const express = require('express');
