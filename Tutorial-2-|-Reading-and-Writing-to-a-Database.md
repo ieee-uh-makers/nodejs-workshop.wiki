@@ -294,6 +294,7 @@ Your app should look like the code below.
 <details>
   <summary>stuff with *mark* **down**</summary>
   <p>
+
 <!-- the above p cannot start right at the beginning of the line and is mandatory for everything else to work -->
 ##*formatted* **heading** with [a](link)
 ```java
