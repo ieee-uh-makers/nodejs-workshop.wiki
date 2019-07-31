@@ -79,7 +79,7 @@ The _sqlite3.Database_ function creates a connection to the database. The functi
 
 Add a _createTable_ function to _MemberDao.js_ that takes no parameters and returns a [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). The function should perform the following actions:
 
-* create the _members_ table discussed earlier using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback)
+* create the _members_ table discussed in _Designing the Database_ using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback)
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a success message as the reason.
 
@@ -140,7 +140,7 @@ module.exports.createDatabase();
 module.exports.createTable();
 ```
 
-Make the app load the _MemberDao.js_ module at start up. In the app.js file, _require_ the module like this:
+Make app.js _require_ the MemberDao.js module. The _app.js_ file should look like this:
 
 ```js
 const express = require('express');
@@ -165,7 +165,28 @@ Test your changes by running _app.js_ in WebStorm. You should see no errors in t
 
 ## Inserting Data
 
-Let's add an _insert_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
+Add an _insert_ function to _MemberDao.js_ that takes the member _name_ as a parameter and returns a Promise. The function should perform the following actions:
+
+* _reject_ the promise if a database error occurs and give an error message as the reason
+* _resolve_ the promise if no error occurs and give a _member object_ as the reason
+
+The _member object_ should have this format:
+
+```js
+{
+  id: 0 // the new member id. the database automatically creates the id
+}
+```js
+
+The database admin has provided the _sql_ code for this below:
+
+```sql
+INSERT INTO members (name) VALUES (?)
+```
+
+The '?' symbol is known to the _sqlite3_ module as placeholders. Your function fill in the placeholder above with the member's name.
+
+The function should look like this:
 
 ```js
 module.exports.insert = function(name) {
@@ -191,13 +212,11 @@ module.exports.insert = function(name) {
 };
 ```
 
-Our _insert_ function takes a _name_ parameter and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and sets an object as the result.
+In the code above, the _params_ array is used to fill in the placeholder in the _sql_ code. This array passed to _db.run_. If there was no placeholders in the _sql_ code, you would leave the _params_ array empty. If there were multiple placeholders in the _sql_ code, you would add many items in the _params_ array.
 
-Notice the '?' symbol in the _sql_ code. These symbols are known to the _sqlite3_ module as placeholders. We fill in the placeholders using the _params_ array. In the code above, we only have one place holder so the _params_ array only has one item. We pass this array to _db.run_.
+The _id_ for the _member object_ is obtained from _this.lastID_. The value of _this.lastID_ is the latest id inserted into the database. The value is automatically set by the _sqlite3_ module. Accessing _this.lastID_ only makes sense when you're writing code inside the callback function defined in the third parameter of _db.run_.
 
-Like _createTable_, this function also returns a promise. Notice _resolve_ is passed an object instead of a string. The object has an id property which gets set to _this.lastID_. The value of _this.lastID_ is the latest id inserted into the database. The value is automatically set by the _sqlite3_ module. Accessing _this.lastID_ only makes sense when you're writing code inside the _error_ callback function.
-
-Let's also add an _insertTestData_ function to _MemberDao.js_. In _MemberDao.js_, add the lines below:
+Next, add an _insertTestData_ function to _MemberDao.js_ that takes no parameters and returns no value. The function should populate the _members_ table with the test data discussed in _Designing the Database_. The function should look like this:
 
 ```js
 module.exports.insertTestData = function() {
