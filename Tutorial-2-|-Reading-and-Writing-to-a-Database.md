@@ -605,6 +605,7 @@ module.exports.remove = function(id) {
 ## Summary
 
 * You installed the _sqlite3_ module for Node.js
-* You created a Node.js module
-* Your module acts as a database access object that wraps around the _db.run_, _db.get_, and _db.all_ functions provided by the _sqlite3_ module.
-* Your database access object can insert, update, select, and delete rows from a table
+* You created a Node.js module and used _module.exports_ to make functions publicly accessible
+* You used Promises to write Asynchronous code
+* Your module can create a database and a table
+* Your module can insert, update, select, and delete rows of a table
