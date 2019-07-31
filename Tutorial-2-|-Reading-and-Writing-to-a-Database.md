@@ -38,13 +38,13 @@ let db = null;
 
 You'll be using _sqlite3_ to interact with the sqlite module you installed. You'll be creating the database at the location pointed by _dbFilePath_. According to _dbFilePath_, the location will be the root of the project folder and the file name will be "db.sqlite". You'll be using _db_ to manage the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection.
 
-Add a _createDatabase_ function to MembersDao.js that takes no parameters and performs the following actions:
+Add a _createDatabase_ function to MembersDao.js that takes no parameters and returns no value. The function should perform the following actions:
 
 * create a database at the location pointed by _dbFilePath_
 * print a success or error message to the WebStorm terminal
 * save the database connection to _db_
 
-The function should be assigned to _module.exports_ so your main code can call _createDatabase_ directly.
+The _createDatabase_ function should be assigned to _module.exports_ so your main code can call the function directly.
 
 The function should look like this:
 
@@ -64,7 +64,13 @@ Using _module.exports_ in your code only makes sense if you're designing the fil
 
 The _sqlite3.Database_ function creates a connection to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
 
-Let's add a function to create a database. In _MemberDao.js_, add the following lines:
+Add a _createTable_ function to _MemberDao.js_ that takes no parameters and returns a [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). The function should perform the following actions:
+
+* create the _members_ table discussed earlier
+* _reject_ the promise if a database error occurs and give an error message as the reason
+* _resolve_ the promise if no error occurs and give a success message as the reason.
+
+The function should look like this:
 
 ```js
 module.exports.createTable = function() {
@@ -94,9 +100,7 @@ module.exports.createTable = function() {
 };
 ```
 
-Our _createTable_ function takes no parameters and returns a [Promise](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). We use reject to update the status of the promise and set an error as the result. We use resolve to update the status of the promise and sets an object as the result.
-
-We want to use Promises because when we use the _sqlite3_ module we often have to write asynchronous code and promises can make that code [neater](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). Asynchronous code is typically implemented with callback functions. Asynchronous code, compared to synchronous code, does not [block](https://nodejs.org/de/docs/guides/blocking-vs-non-blocking/) your whole app from running while the code is being evaluated. This code can give your app a tremendous speed advantage but it can be clumsy to write without promises. In this tutorial, we'll be integrating the results of our callback functions into promises. We want to use the promise system to implement sequential logic easier.
+You want to use Promises because when we use the _sqlite3_ module we often have to write asynchronous code and promises can make that code [neater](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). Asynchronous code is typically implemented with callback functions. Asynchronous code, compared to synchronous code, does not [block](https://nodejs.org/de/docs/guides/blocking-vs-non-blocking/) your whole app from running while the code is being evaluated. This code can give your app a tremendous speed advantage but it can be clumsy to write without promises. In this tutorial, we'll be integrating the results of our callback functions into promises. We want to use the promise system to implement sequential logic easier.
 
 In the _createTable_ function, we create a Promise that takes an _executor_ callback function as a parameter. The _executor_ expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
 
