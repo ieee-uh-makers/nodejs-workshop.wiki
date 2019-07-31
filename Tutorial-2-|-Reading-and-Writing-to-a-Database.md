@@ -55,7 +55,8 @@ module.exports.createTable = function() {
     let sql = `
     CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT)`;
+    name TEXT
+    )`;
 
     let params = [];
 
@@ -341,7 +342,8 @@ module.exports.createTable = function() {
     let sql = `
     CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT)`;
+    name TEXT
+    )`;
 
     let params = [];
 
