@@ -231,9 +231,7 @@ module.exports.insertTestData = function() {
 Add a _find_ function to _MemberDao.js_ that takes the member _id_ as a parameter and returns a Promise. The function should perform the following actions:
 
 * _reject_ the promise if a database error occurs and give an error message as the reason
-* _resolve_ the promise if no error occurs and give a _row_ object as the reason
-
-The _row_ is the member we want to select from the database.
+* _resolve_ the promise if no error occurs and give a _row_ object as the reason where _row_ is the member we want to select
 
 The _find_ function should look like this:
 
@@ -259,13 +257,16 @@ module.exports.find = function(id) {
 };
 ```
 
-Our _find_ function takes an id parameter and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set _row_ as the result.
-
 We use the [db.get](https://github.com/mapbox/node-sqlite3/wiki/API#databasegetsql-param--callback) function to select one row from the _sql_ results and discard the rest. Since we designed our _sql_ code to get one result, no other results will be discarded.
 
 Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ is an object and is our _sql_ result. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code.
 
-Let's also a _findAll_ function to _MemberDao.js_ to let us select all the members in the database. In _MemberDao.js, add the lines below:
+Next, add a _findAll_ function to _MemberDao.js_ that takes no parameters and returns no values. The function should perform the following actions:
+
+* _reject_ the promise if a database error occurs and give an error message as the reason
+* _resolve_ the promise if no error occurs and give an array of _row_ objects as the reason where the array is all the members we want to select
+
+The _findAll_ function should look like this:
 
 ```js
 module.exports.findAll = function() {
@@ -288,8 +289,6 @@ module.exports.findAll = function() {
     return promise;
 };
 ```
-
-Our _findAll_ function takes no parameters and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set _rows_ as the result.
 
 We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databaseallsql-param--callback) function to select all rows from the _sql_ results. In the code above, _rows_ is an array of objects and is our _sql_ results.
 
