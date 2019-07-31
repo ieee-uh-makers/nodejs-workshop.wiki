@@ -83,7 +83,7 @@ Add a _createTable_ function to _MemberDao.js_ that takes no parameters and retu
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a success message as the reason.
 
-The function should look like this:
+The _createTable_ function should look like this:
 
 ```js
 module.exports.createTable = function() {
@@ -178,7 +178,7 @@ The _member object_ should have this format:
 }
 ```
 
-The database admin has provided the _sql_ code for this below:
+The database admin has provided the _sql_ code for adding a member below:
 
 ```sql
 INSERT INTO members (name) VALUES (?)
@@ -186,7 +186,7 @@ INSERT INTO members (name) VALUES (?)
 
 The '?' symbol is known to the _sqlite3_ module as placeholders. Your function fill in the placeholder above with the member's name.
 
-The function should look like this:
+The _insert_ function should look like this:
 
 ```js
 module.exports.insert = function(name) {
@@ -228,7 +228,14 @@ module.exports.insertTestData = function() {
 
 ## Selecting Data
 
-Let's add a _find_ function to _MemberDao.js_ to let us select a member from the database. In _MemberDao.js, add the lines below:
+Add a _find_ function to _MemberDao.js_ that takes the member _id_ as a parameter and returns a Promise. The function should perform the following actions:
+
+* _reject_ the promise if a database error occurs and give an error message as the reason
+* _resolve_ the promise if no error occurs and give a _row_ object as the reason
+
+The _row_ is the member we want to select from the database.
+
+The _find_ function should look like this:
 
 ```js
 module.exports.find = function(id) {
