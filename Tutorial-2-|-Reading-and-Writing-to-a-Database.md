@@ -117,7 +117,7 @@ module.exports.createTable = function() {
 
 You want to use Promises because using the _sqlite3_ module often requires you to write asynchronous code that is characteristically messy to read. Promises can make that code [neater](https://medium.com/dev-bits/writing-neat-asynchronous-node-js-code-with-promises-32ed3a4fd098). Asynchronous code is typically implemented with callback functions. Asynchronous code, compared to synchronous code, does not [block](https://nodejs.org/de/docs/guides/blocking-vs-non-blocking/) your whole app from running while the code is being evaluated. This code can give your app a tremendous speed advantage but it can be clumsy to write without promises. In this tutorial, you'll be integrating the results of the callback functions into promises. You want to use the promise system so sequential logic can be implemented easier.
 
-The promise above that takes an _executor_ callback function as a parameter. The _executor_ expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
+The promise above that takes a _executor_ callback function as a parameter. The _executor_ expects expects two parameters called _resolve_ and _reject_. The Promise system automatically passes these parameters to the function.
 
 In the _executor_, the _db.run_ function takes the _sql_ code, an empty _params_ array, and a callback function as parameters. The _sqlite3_ module runs your callback function after running the _sql_ code. The _resolve_ and _reject_ parameters are used to update the status of the promise and give a reason for the status. The reason can be an integer, a string, an array, or object.
 
