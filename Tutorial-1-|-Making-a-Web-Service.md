@@ -174,6 +174,7 @@ http://localhost:3000/hello
 
 http://localhost:3000/goodbye
 
-## Conclusion
+## Summary
 
-We created a web service with _/hello_ and _/goodbye_ GET methods. In the next tutorial we'll learn how to extend the web service with methods that read and write to a database.
+* You learned how to setup an Integrated Development Environment called WebStorm.
+* You created a web service with _/hello_ and _/goodbye_ GET methods.
