@@ -291,7 +291,8 @@ Our _remove_ function takes the member _id_ as a parameter and returns a Promise
 Your app should look like the code below.
 
 <details>
-<summary>app.js</summary>
+  <summary>app.js</summary>
+  <p>
 ```js
 const express = require('express');
 const app = express();
@@ -310,10 +311,12 @@ app.get('/goodbye', function(req, res) {
     res.send('Goodbye!')
 });
 ```
+  </p>
 </details>
 
 <details>
-<summary>MemberDao.js</summary>
+  <summary>MemberDao.js</summary>
+  <p>
 ```js
 let sqlite3 = require("sqlite3");
 let dbFilePath = "db.sqlite";
@@ -467,4 +470,5 @@ module.exports.remove = function(id) {
     return promise;
 };
 ```
+  </p>
 </details>
