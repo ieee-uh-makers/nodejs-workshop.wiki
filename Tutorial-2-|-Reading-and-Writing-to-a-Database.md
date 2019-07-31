@@ -14,7 +14,7 @@ In the _node_modules_ folder of your project, you should see a _sqlite3_ folder.
 
 ## Designing the Database
 
-Design an app that lists members in UH Makers. The design will involve designing a database. Your database will have a _members_ table with test data as shown below:
+Design an app that lists members in UH Makers. The design involves designing a database. The database admin on your team has determined the database will need just a _members_ table. The table design and test data is given below:
 
 ### members
 
@@ -24,16 +24,7 @@ Design an app that lists members in UH Makers. The design will involve designing
 | 2 | Goku | goku@uh.edu |
 | 3 | Saitama | saitama@uh.edu |
 
-The database admin has given you the _sql_ code for this below:
-
-```sql
-CREATE TABLE IF NOT EXISTS members (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT
-    )`
-```
-
-You will use the _sql_ later in _Creating the Table_.
+The database admin will provide you the _sql_ code to create and manage the database. You must use the _sqlite3_ module to run the code and process the _sql_ results for information the app needs.
 
 ## Creating the Database
 
@@ -52,7 +43,7 @@ You'll be using _sqlite3_ to interact with the sqlite module you installed. You'
 Add a _createDatabase_ function to MembersDao.js that takes no parameters and returns no value. The function should perform the following actions:
 
 * create a database at the location pointed by _dbFilePath_
-* print a success or error message to the WebStorm terminal
+* print a success or error message using [console.log](https://developer.mozilla.org/en-US/docs/Web/API/Console/log)
 * save the database connection to _db_
 
 The _createDatabase_ function should be assigned to _module.exports_ so your main code can call the function directly.
@@ -82,6 +73,15 @@ Add a _createTable_ function to _MemberDao.js_ that takes no parameters and retu
 * create the _members_ table discussed in _Designing the Database_ using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback)
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a success message as the reason.
+
+The database admin has given you the _sql_ code to create the table below:
+
+```sql
+CREATE TABLE IF NOT EXISTS members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT
+    )`
+```
 
 The _createTable_ function should be assigned to _module.exports_.
 
