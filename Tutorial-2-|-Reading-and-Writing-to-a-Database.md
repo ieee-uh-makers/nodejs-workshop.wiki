@@ -280,13 +280,13 @@ Next, add a _findAll_ function to _MemberDao.js_ that takes no parameters and re
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give an array of _row_ objects as the reason where the array is all the members we want to select
 
-The _findAll_ function should be assigned to _module.exports_.
-
 The database admin has given the _sql_ code to select all the members below:
 
 ```sql
 SELECT * FROM members
 ```
+
+The _findAll_ function should be assigned to _module.exports_.
 
 The function should look like this:
 
