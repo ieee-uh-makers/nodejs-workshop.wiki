@@ -1,10 +1,12 @@
 # Reading and Writing to a Database
 
-We created a web service with /hello and /goodbye GET methods. In this tutorial extend the web service with methods that read and write to a database.
+You created a web service with /hello and /goodbye GET methods. In this tutorial, you'll extend the web service with methods that read and write to a database.
 
 ## Setup
 
-Install SQLite using the npm command. You may use the WebStorm terminal for this.
+You will be implementing a database using [sqlite](https://github.com/mapbox/node-sqlite3).
+
+Install sqlite using the npm command. You may use the WebStorm terminal for this.
 
 `npm install sqlite3 --save`
 
@@ -12,7 +14,7 @@ In the _node_modules_ folder of your project, you should see a _sqlite3_ folder.
 
 ## Designing the Database
 
-Lets design an app that lists members in UH Makers. To make the app, we'll need to design a database. Our database will have a _members_ table with test data as shown below:
+Design an app that lists members in UH Makers. The design will involve designing a database. Your database will have a _members_ table with test data as shown below:
 
 ### members
 
@@ -24,15 +26,29 @@ Lets design an app that lists members in UH Makers. To make the app, we'll need 
 
 ## Creating the Database
 
-Lets create a [module](https://nodejs.org/api/modules.html) that has functions for creating and managing the database. The module will mainly manage the _members_ table. If we extend the database with new tables, we want to create new modules to manage those tables. This implements [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns). Modules that interact with the database are called Database Access Objects (DAO).
+Design a [module](https://nodejs.org/api/modules.html) that has functions for creating and managing the database. Managing the database involves inserting, updating, selecting, and deleting data. The module will mainly manage the _members_ table. If you extend the database with new tables, you should create new modules to manage those tables. This implements [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns). Modules that interact with the database are called Database Access Objects (DAO).
 
-Create a file called _MembersDao.js_ in the root of the project folder with the following lines:
+Create a file called _MembersDao.js_ in the root of the project folder. The file should look like this:
 
 ```js
 let sqlite3 = require("sqlite3");
 let dbFilePath = "db.sqlite";
 let db = null;
+```
 
+You'll be using _sqlite3_ to interact with the sqlite module you installed. You'll be creating the database at the location pointed by _dbFilePath_. According to _dbFilePath_, the location will be the root of the project folder and the file name will be "db.sqlite". You'll be using _db_ to manage the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection.
+
+Add a _createDatabase_ function to MembersDao.js that takes no parameters and performs the following actions:
+
+* create a database at the location pointed by _dbFilePath_
+* print a success or error message to the WebStorm terminal
+* save the database connection to _db_
+
+The function should be assigned to _module.exports_ so your main code can _createDatabase_ directly.
+
+The function should look like this:
+
+```js
 module.exports.createDatabase = function() {
     db = new sqlite3.Database(dbFilePath, (err) => {
         if (err) {
@@ -44,11 +60,9 @@ module.exports.createDatabase = function() {
 };
 ```
 
-In this file we create two functions called _createDatabase_ and _createTable_. We assign these functions to a magic variable called _module.exports_.
+Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what you're doing above. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
 
-Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what we are doing. Functions and properties you assign to _module.exports_ are accessible to code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module. Functions and properties not assigned to _module.exports_ are only accessible to code inside the module - like the _sqlite3_, _dbFilePath_, and _db_ properties above.
-
-We use the _sqlite3.Database_ function to connect to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
+The _sqlite3.Database_ function creates a connection to the database. The function takes our _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
 
 Let's add a function to create a database. In _MemberDao.js_, add the following lines:
 
