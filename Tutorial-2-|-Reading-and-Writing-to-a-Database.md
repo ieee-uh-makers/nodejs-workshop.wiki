@@ -24,6 +24,17 @@ Design an app that lists members in UH Makers. The design will involve designing
 | 2 | Goku | goku@uh.edu |
 | 3 | Saitama | saitama@uh.edu |
 
+The database admin has given you the _sql_ code below for this:
+
+```sql
+CREATE TABLE IF NOT EXISTS members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT
+    )`
+```
+
+You will use the _sql_ code in _Creating the Database_.
+
 ## Creating the Database
 
 Design a [module](https://nodejs.org/api/modules.html) that has functions for creating and managing the database. Managing the database involves inserting, updating, selecting, and deleting data. The module should mainly manage the _members_ table. If you extend the database with new tables, you should create new modules to manage those tables. This implements [separation of concerns](https://en.wikipedia.org/wiki/Separation_of_concerns). Modules that interact with the database are called Database Access Objects (DAO).
