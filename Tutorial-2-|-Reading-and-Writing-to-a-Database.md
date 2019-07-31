@@ -1,6 +1,6 @@
 # Reading and Writing to a Database
 
-You created a web service with /hello and /goodbye GET methods. In this tutorial, you'll extend the web service with methods that read and write to a database.
+You created a web service with /hello and /goodbye GET methods. In this tutorial, you'll create a database and a table for an app. You will create a module that can insert, update, select, and delete rows of the table.
 
 ## Setup
 
@@ -20,7 +20,7 @@ Design an app that lists members in UH Makers. The design involves designing a d
 
 | id | name | email |
 | - | - | - |
-| 1| Clark | clark@uh.edu |
+| 1 | Clark | clark@uh.edu |
 | 2 | Goku | goku@uh.edu |
 | 3 | Saitama | saitama@uh.edu |
 
