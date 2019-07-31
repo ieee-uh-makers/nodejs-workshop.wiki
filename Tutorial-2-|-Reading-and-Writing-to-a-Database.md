@@ -131,14 +131,16 @@ MemberDao.createTable()
 
 Above, the sequential logic and error handling are implemented using a [promise chain](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Using_promises#Chaining) of _then_ and _catch_ functions.
 
-Create the database and _members_ table automatically when the _MemberDao.js_ module is loaded. In the _MemberDao.js_ file, add lines like this:
+## Setting up Automatic Database and Table Creation
+
+Call _createDatabase_ and _createTable_ when the _MemberDao.js_ module is loaded. In the _MemberDao.js_ file, add lines like this:
 
 ```js
 module.exports.createDatabase();
 module.exports.createTable();
 ```
 
-Make the database created when your app starts. In the app.js file, _require_ the module like this:
+Make the app load the _MemberDao.js_ module at start up. In the app.js file, _require_ the module like this:
 
 ```js
 const express = require('express');
