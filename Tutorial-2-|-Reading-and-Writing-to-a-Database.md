@@ -83,9 +83,9 @@ Add a _createTable_ function to _MemberDao.js_ that takes no parameters and retu
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a success message as the reason.
 
-The function should be assigned to _module.exports_.
+The _createTable_ function should be assigned to _module.exports_.
 
-The _createTable_ function should look like this:
+The function should look like this:
 
 ```js
 module.exports.createTable = function() {
@@ -188,9 +188,9 @@ INSERT INTO members (name) VALUES (?)
 
 The '?' symbol is known to the _sqlite3_ module as placeholders. Your function must fill in the placeholder above with the member's name.
 
-The function should be assigned to _module.exports_.
+The _insert_ function should be assigned to _module.exports_.
 
-The _insert_ function should look like this:
+The function should look like this:
 
 ```js
 module.exports.insert = function(name) {
@@ -245,9 +245,9 @@ The database admin has given you the _sql_ code to select a member from the data
 SELECT * FROM members WHERE name = ?
 ```
 
-The function should be assigned to _module.exports_.
+The _find_ function should be assigned to _module.exports_.
 
-The _find_ function should look like this:
+The function should look like this:
 
 ```js
 module.exports.find = function(id) {
@@ -280,7 +280,15 @@ Next, add a _findAll_ function to _MemberDao.js_ that takes no parameters and re
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give an array of _row_ objects as the reason where the array is all the members we want to select
 
-The _findAll_ function should look like this:
+The _findAll_ function should be assigned to _module.exports_.
+
+The database admin has given the _sql_ code to select all the members below:
+
+```sql
+SELECT * FROM members
+```
+
+The function should look like this:
 
 ```js
 module.exports.findAll = function() {
@@ -329,7 +337,9 @@ The database admin has given the _sql_ code to update a member below:
 UPDATE members SET name = ? WHERE id = ?
 ```
 
-The _update_ function should look like this:
+The _update_ function should be assigned to _module.exports_.
+
+The function should look like this:
 
 ```js
 module.exports.update = function(id, name) {
@@ -362,7 +372,23 @@ The _sql_ code has two placeholders so the _params_ array has two items for _id_
 
 ## Deleting Data
 
-Let's add a _remove_ function to _MemberDao.js_ to let us delete a member in the database. In _MemberDao.js_, add the lines below:
+Add a _remove_ function to _MemberDao.js_ that takes the member _id_ as a parameter and returns a Promise. The function should perform the following actions:
+
+* locate the member by id in the database and delete the member
+* _reject_ the promise if a database error occurs and give an error message as the reason
+* _resolve_ the promise if no error occurs and give a _member object_ as the reason
+
+The _member object_ should represent the deleted member and have this format:
+
+```js
+{
+  id: 1
+}
+```
+
+The _remove_ function should be assigned to _module.exports_.
+
+The function should look like this:
 
 ```js
 module.exports.remove = function(id) {
@@ -386,11 +412,9 @@ module.exports.remove = function(id) {
 };
 ```
 
-Our _remove_ function takes the member _id_ as a parameter and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result.
-
 ## Final Code Review
 
-You should have code like below.
+The code discussed on this page is given below so you can check your work.
 
 <details>
   <summary>app.js</summary>
@@ -577,3 +601,10 @@ module.exports.remove = function(id) {
 ```
   </p>
 </details>
+
+## Summary
+
+* You used the _sqlite3_ module for Node.js to create a database and a table
+* You created a database access object wraps around the _db.run_, _db.get_, and _db.all_ functions provided by the _sqlite3_ module for Node.js
+
+ insert, update, select, and delete rows from a table
