@@ -294,7 +294,22 @@ We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databasealls
 
 ## Updating Data
 
-Let's add a _update_ function to _MemberDao.js_ to let us update a member in the database. In _MemberDao.js_, add the lines below:
+Add an _update_ function to _MemberDao.js_ that takes the member _id_ and _name_ as parameters and returns a Promise. The function should perform the following actions:
+
+* locate the member by id and update the name
+* _reject_ the promise if a database error occurs and give an error message as the reason
+* _resolve_ the promise if no error occurs and give a _member object_ as the reason
+
+The _member object_ should represent the updated member and have this format:
+
+```js
+{
+  id: 1,
+  name: 'john doe'
+}
+```
+
+The _update_ function should look like this:
 
 ```js
 ## the code
