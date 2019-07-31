@@ -42,7 +42,7 @@ You'll be using _sqlite3_ to interact with the sqlite module you installed. You'
 
 Add a _createDatabase_ function to MembersDao.js that takes no parameters and returns no value. The function should perform the following actions:
 
-* create a database at the location pointed by _dbFilePath_ using _sqlite3_
+* create a database at the location pointed by _dbFilePath_ using [sqlite3.Database](https://github.com/mapbox/node-sqlite3/wiki/API#new-sqlite3databasefilename-mode-callback)
 * print a success or error message using [console.log](https://developer.mozilla.org/en-US/docs/Web/API/Console/log)
 * save the database connection to _db_
 
@@ -169,6 +169,7 @@ Test your changes by running _app.js_ in WebStorm. You should see no errors in t
 
 Add an _insert_ function to _MemberDao.js_ that takes the member _name_ as a parameter and returns a Promise. The function should perform the following actions:
 
+* insert a member using the _name_ and [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback)
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a _member object_ as the reason
 
@@ -322,7 +323,7 @@ We use the [db.all](https://github.com/mapbox/node-sqlite3/wiki/API#databasealls
 
 Add an _update_ function to _MemberDao.js_ that takes the member _id_ and _name_ as parameters and returns a Promise. The function should perform the following actions:
 
-* locate the member by id and update the name
+* locate the member by _id_ and update the _name_ using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback)
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a _member object_ as the reason
 
@@ -378,7 +379,7 @@ The _sql_ code has two placeholders so the _params_ array has two items for _id_
 
 Add a _remove_ function to _MemberDao.js_ that takes the member _id_ as a parameter and returns a Promise. The function should perform the following actions:
 
-* locate the member by id in the database and delete the member
+* locate the member by id in the database and delete the member using [db.run](https://github.com/mapbox/node-sqlite3/wiki/API#databaserunsql-param--callback)
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a _member object_ as the reason
 
