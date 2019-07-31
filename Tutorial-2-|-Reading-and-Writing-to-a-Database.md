@@ -296,7 +296,22 @@ Your app should look like the code below.
   <p>
 
 ```js
-sample 1
+const express = require('express');
+const app = express();
+const port = 3000;
+const MemberDao = require('./MemberDao.js');
+
+app.get('/', (req, res) => res.send('Hello World!'));
+
+app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+
+app.get('/hello', function(req, res) {
+    res.send('Hello World!')
+});
+
+app.get('/goodbye', function(req, res) {
+    res.send('Goodbye!')
+});
 ```
   </p>
 </details>
@@ -306,7 +321,157 @@ sample 1
   <p>
 
 ```js
-sample 2
+let sqlite3 = require("sqlite3");
+let dbFilePath = "db.sqlite";
+let db = null;
+
+module.exports.createDatabase = function() {
+    db = new sqlite3.Database(dbFilePath, (err) => {
+        if (err) {
+            console.log('Could not connect to database', err)
+        } else {
+            console.log('Connected to database');
+
+            module.exports.createTable();
+        }
+    })
+};
+
+module.exports.createTable = function() {
+    let sql = `
+    CREATE TABLE IF NOT EXISTS members (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT)`;
+
+    let params = [];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                let result = "Success!";
+
+                resolve(result);
+            }
+        });
+    });
+
+    return promise;
+};
+
+module.exports.createDatabase();
+module.exports.createTable();
+
+module.exports.insert = function(name) {
+    let sql = 'INSERT INTO members (name) VALUES (?)';
+
+    let params = [name];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                let result = { id: this.lastID };
+
+                resolve(result)
+            }
+        });
+    });
+
+    return promise;
+};
+
+module.exports.insertTestData = function(name) {
+    module.exports.insert("Clark");
+    module.exports.insert("Goku");
+    module.exports.insert("Saitama");
+};
+
+module.exports.find = function(id) {
+    let sql = 'SELECT * FROM members WHERE name = ?';
+
+    let params = [id];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.get(sql, params, function (err, row) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve(row)
+            }
+        });
+    });
+
+    return promise;
+};
+
+module.exports.findAll = function() {
+    let sql = 'SELECT * FROM members';
+
+    let params = [];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.all(sql, params, function (err, rows) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve(rows)
+            }
+        });
+    });
+
+    return promise;
+};
+
+module.exports.update = function(id, name) {
+    let sql = 'UPDATE members SET name = ? WHERE id = ?';
+
+    let params = [id, name];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve(id)
+            }
+        });
+    });
+
+    return promise;
+};
+
+module.exports.remove = function(id) {
+    let sql = 'DELETE FROM members WHERE id = ?';
+
+    let params = [id];
+
+    let promise = new Promise(function(resolve, reject) {
+        db.run(sql, params, function (err) {
+            if (err) {
+                console.log('Error running sql ' + sql);
+                console.log(err);
+                reject(err);
+            } else {
+                resolve(id)
+            }
+        });
+    });
+
+    return promise;
+};
 ```
   </p>
 </details>
