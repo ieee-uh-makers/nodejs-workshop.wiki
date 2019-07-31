@@ -290,7 +290,7 @@ Our _remove_ function takes the member _id_ as a parameter and returns a Promise
 
 ## Final Code Review
 
-Your app should have code like below.
+Your have code like below.
 
 <details>
   <summary>app.js</summary>
