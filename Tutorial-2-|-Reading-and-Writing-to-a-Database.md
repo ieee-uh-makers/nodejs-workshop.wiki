@@ -42,7 +42,7 @@ You'll be using _sqlite3_ to interact with the sqlite module you installed. You'
 
 Add a _createDatabase_ function to MembersDao.js that takes no parameters and returns no value. The function should perform the following actions:
 
-* create a database at the location pointed by _dbFilePath_
+* create a database at the location pointed by _dbFilePath_ using _sqlite3_
 * print a success or error message using [console.log](https://developer.mozilla.org/en-US/docs/Web/API/Console/log)
 * save the database connection to _db_
 
