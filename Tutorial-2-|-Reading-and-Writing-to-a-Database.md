@@ -309,14 +309,19 @@ The _member object_ should represent the updated member and have this format:
 }
 ```
 
+The database admin has given the _sql_ code to update a member below:
+
+```sql
+UPDATE members SET name = ? WHERE id = ?
+```
+
 The _update_ function should look like this:
 
 ```js
-## the code
 module.exports.update = function(id, name) {
     let sql = 'UPDATE members SET name = ? WHERE id = ?';
 
-    let params = [];
+    let params = [id, name];
 
     let promise = new Promise(function(resolve, reject) {
         db.run(sql, params, function (err) {
@@ -325,7 +330,12 @@ module.exports.update = function(id, name) {
                 console.log(err);
                 reject(err);
             } else {
-                resolve(id)
+                let result = {
+                    id: id,
+                    name: name
+                };
+                
+                resolve(result)
             }
         });
     });
@@ -334,7 +344,7 @@ module.exports.update = function(id, name) {
 };
 ```
 
-Our _update_ function takes the member _id_ and _name_ as parameters, and returns a Promise. We use _reject_ to update the status of the promise and set an error as the result. We use _resolve_ to update the status of the promise and set the member _id_ as the result. Our _sql_ code has two placeholders so our _params_ array has two items which are _id_ and _name_. The order of the items matter.
+The _sql_ code has two placeholders so the _params_ array has two items for _id_ and _name_. The order of the items matter.
 
 ## Deleting Data
 
