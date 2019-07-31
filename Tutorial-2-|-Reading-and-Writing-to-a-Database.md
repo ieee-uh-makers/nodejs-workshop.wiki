@@ -235,7 +235,7 @@ module.exports.insertTestData = function() {
 
 ## Selecting Data
 
-### One Row
+### Selecting One Row
 
 Add a _select_ function to _MemberDao.js_ that takes the member _id_ as a parameter and returns a Promise. The function should perform the following actions:
 
@@ -278,7 +278,7 @@ We use the [db.get](https://github.com/mapbox/node-sqlite3/wiki/API#databasegets
 
 Notice _db.get_ takes three parameters like _db.run_. The third parameter is a callback function that expects an error and _row_ parameter. The _row_ is an object and is our _sql_ result. The _sqlite3_ module will run your callback function and supply the two parameters after it processes your _sql_ code.
 
-### All Rows
+### Selecting All Rows
 
 Add a _selectAll_ function to _MemberDao.js_ that takes no parameters and returns no values. The function should perform the following actions:
 
