@@ -176,7 +176,7 @@ The _member object_ should have this format:
 {
   id: 0 // the new member id. the database automatically creates the id
 }
-```js
+```
 
 The database admin has provided the _sql_ code for this below:
 
