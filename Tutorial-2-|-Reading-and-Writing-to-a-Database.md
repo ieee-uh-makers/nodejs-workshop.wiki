@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS members (
     )`
 ```
 
-You will use the _sql_ code in _Creating the Database_.
+You will use the _sql_ in _Creating the Database_.
 
 ## Creating the Database
 
