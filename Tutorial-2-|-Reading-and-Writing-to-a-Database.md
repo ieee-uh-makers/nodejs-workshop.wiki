@@ -237,7 +237,7 @@ module.exports.insertTestData = function() {
 
 ### One Row
 
-Add a _find_ function to _MemberDao.js_ that takes the member _id_ as a parameter and returns a Promise. The function should perform the following actions:
+Add a _select_ function to _MemberDao.js_ that takes the member _id_ as a parameter and returns a Promise. The function should perform the following actions:
 
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give a _row_ object as the reason where _row_ is the member we want to select
@@ -248,12 +248,12 @@ The database admin has given you the _sql_ code to select a member from the data
 SELECT * FROM members WHERE name = ?
 ```
 
-The _find_ function should be assigned to _module.exports_.
+The _select_ function should be assigned to _module.exports_.
 
 The function should look like this:
 
 ```js
-module.exports.find = function(id) {
+module.exports.select = function(id) {
     let sql = 'SELECT * FROM members WHERE name = ?';
 
     let params = [id];
@@ -280,7 +280,7 @@ Notice _db.get_ takes three parameters like _db.run_. The third parameter is a c
 
 ### All Rows
 
-Add a _findAll_ function to _MemberDao.js_ that takes no parameters and returns no values. The function should perform the following actions:
+Add a _selectAll_ function to _MemberDao.js_ that takes no parameters and returns no values. The function should perform the following actions:
 
 * _reject_ the promise if a database error occurs and give an error message as the reason
 * _resolve_ the promise if no error occurs and give an array of _row_ objects as the reason where the array is all the members we want to select
@@ -291,12 +291,12 @@ The database admin has given the _sql_ code to select all the members below:
 SELECT * FROM members
 ```
 
-The _findAll_ function should be assigned to _module.exports_.
+The _selectAll_ function should be assigned to _module.exports_.
 
 The function should look like this:
 
 ```js
-module.exports.findAll = function() {
+module.exports.selectAll = function() {
     let sql = 'SELECT * FROM members';
 
     let params = [];
@@ -528,7 +528,7 @@ module.exports.insertTestData = function(name) {
     module.exports.insert("Saitama");
 };
 
-module.exports.find = function(id) {
+module.exports.select = function(id) {
     let sql = 'SELECT * FROM members WHERE name = ?';
 
     let params = [id];
@@ -548,7 +548,7 @@ module.exports.find = function(id) {
     return promise;
 };
 
-module.exports.findAll = function() {
+module.exports.selectAll = function() {
     let sql = 'SELECT * FROM members';
 
     let params = [];
