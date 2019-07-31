@@ -44,7 +44,7 @@ Add a _createDatabase_ function to MembersDao.js that takes no parameters and pe
 * print a success or error message to the WebStorm terminal
 * save the database connection to _db_
 
-The function should be assigned to _module.exports_ so your main code can _createDatabase_ directly.
+The function should be assigned to _module.exports_ so your main code can call _createDatabase_ directly.
 
 The function should look like this:
 
