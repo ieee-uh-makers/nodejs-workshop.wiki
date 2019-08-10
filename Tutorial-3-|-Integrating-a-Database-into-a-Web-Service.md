@@ -8,5 +8,4 @@ You created a database and a table. You also created a module with functions to 
 
 In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.get.method) to process a GET request at the path _/select_.
 
-You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string for a member _id_ parameter.
-
+You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string a query parameter called _id_. This is the member id.
