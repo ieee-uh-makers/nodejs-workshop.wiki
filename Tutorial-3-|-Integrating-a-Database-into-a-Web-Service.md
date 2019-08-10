@@ -12,7 +12,7 @@ You must be able to process the request for a [query string](https://en.wikipedi
 
 The server should return a JSON formatted response with the structure below
 
-```json
+```js
 {
   resource: { ... },
   status: "good",
