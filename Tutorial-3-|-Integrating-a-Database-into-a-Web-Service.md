@@ -16,8 +16,32 @@ The server should return a JSON formatted response with the structure below
 {
   resource: { ... }, // possible values are the row object or null on failure
   status: "good",    // possible values are 'good' or 'bad'
-  statusDetails: "Row selected from the database."
+  statusDetails: "Row found."
 }
 ```
+
+The code should look lik this:
+
+```js
+app.get('/getMember', function(req, res) {
+    let row = MemberDao.select(req.query.id);
+
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    if (row) {
+        result.resource = row;
+        result.statusDetails = "Row found."
+    } else {
+        result.resource = null;
+        result.statusDetails = "Row not found."
+    }
+
+    res.send(result);
+});
+```
+
 
 
