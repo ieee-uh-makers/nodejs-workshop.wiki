@@ -6,7 +6,7 @@ You created a database and a table. You also created a module with functions to 
 
 ### Selecting One Row
 
-In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.get.method) to process a GET request at the path _/select_.
+In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.get.method) to process a GET request at the path _/getMember_.
 
 You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string a query parameter called _id_. This is the member id to select from the database.
 
