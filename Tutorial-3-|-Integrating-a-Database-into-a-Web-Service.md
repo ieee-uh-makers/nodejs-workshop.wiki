@@ -15,7 +15,7 @@ The server should return a JSON formatted response with the structure below
 ```js
 {
   resource: { ... }, // possible values are the row object or null on failure
-  status: "good", // possible values are 'good' or 'bad'
+  status: "good",    // possible values are 'good' or 'bad'
   statusDetails: "Row selected from the database."
 }
 ```
