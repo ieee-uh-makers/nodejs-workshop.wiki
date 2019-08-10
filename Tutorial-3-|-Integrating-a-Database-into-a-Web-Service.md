@@ -2,6 +2,14 @@
 
 You created a database and a table. You also created a module with functions to insert, update, select, and delete rows of the table. In this tutorial, you'll integrate the functions into a web service.
 
+## Setup
+
+At the top of _app.js_ file, require the MemberDao module you created earlier like this:
+
+```
+const MemberDao = require('./MemberDao.js');
+```
+
 ## Selecting Data
 
 ### Selecting One Row
@@ -20,28 +28,27 @@ The server should return a JSON formatted response with the structure below
 }
 ```
 
-The code should look lik this:
+The code should look like this:
 
 ```js
 app.get('/getMember', function(req, res) {
-    let row = MemberDao.select(req.query.id);
-
     let result = {
         resource: null,
         status: "good",
     };
 
-    if (row) {
-        result.resource = row;
-        result.statusDetails = "Row found."
-    } else {
-        result.resource = null;
-        result.statusDetails = "Row not found."
-    }
+    MemberDao.select(req.query.id).then(function(row) {
+        if (row) {
+            result.resource = row;
+            result.statusDetails = "Row found."
+        } else {
+            result.resource = null;
+            result.statusDetails = "Row not found."
+        }
 
-    res.send(result);
+        res.send(result);
+    });
 });
 ```
 
-
-
+You can test the API method by opening [http://localhost:3000/getMember?id=1](http://localhost:3000/getMember?id=1) in a web browser. You may changed the _id_ query parameter to whatever you want it to be.
