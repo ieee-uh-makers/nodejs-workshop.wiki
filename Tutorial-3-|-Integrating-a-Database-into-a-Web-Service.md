@@ -10,3 +10,13 @@ In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.get.me
 
 You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string a query parameter called _id_. This is the member id to select from the database.
 
+The server should return a JSON formatted response with the structure below:
+
+```json
+{
+  resource: { ... } // the value is a row object
+  status: "good"
+  statusDetails: "Row selected from the database."
+}
+```
+
