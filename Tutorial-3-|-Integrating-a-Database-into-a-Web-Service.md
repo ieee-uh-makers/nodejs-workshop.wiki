@@ -14,8 +14,8 @@ The server should return a JSON formatted response with the structure below:
 
 ```json
 {
-  resource: { ... } // the value is a row object
-  status: "good"
+  resource: { ... } // the value is a row object,
+  status: "good",
   statusDetails: "Row selected from the database."
 }
 ```
