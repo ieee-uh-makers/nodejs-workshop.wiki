@@ -91,3 +91,5 @@ app.get('/getMembers', function(req, res) {
     });
 });
 ```
+
+You can test the API method by opening http://localhost:3000/getMembers in a web browser. 
