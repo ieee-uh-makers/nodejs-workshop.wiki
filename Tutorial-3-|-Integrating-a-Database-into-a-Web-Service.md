@@ -52,7 +52,7 @@ app.get('/getMember', function(req, res) {
 });
 ```
 
-You can test the API method by opening [http://localhost:3000/getMember?id=1](http://localhost:3000/getMember?id=1) in a web browser. You may changed the _id_ query parameter to whatever you want it to be.
+You can test the API method by opening http://localhost:3000/getMember?id=1 in a web browser. You may changed the _id_ query parameter to whatever you want it to be.
 
 ### Selecting Many Rows
 
