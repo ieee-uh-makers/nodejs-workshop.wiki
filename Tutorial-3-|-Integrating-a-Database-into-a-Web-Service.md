@@ -2,6 +2,18 @@
 
 You created a database and a table. You also created a module with functions to insert, update, select, and delete rows of the table. In this tutorial, you'll integrate the functions into a web service.
 
+## Designing an API
+
+Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change. The API must be able to process the [query string](https://en.wikipedia.org/wiki/Query_string) of a GET request for parameters supplied by the user. The API must be able to process the body content of a POST request for JSON encoded parameters supplied by the user.
+
+The API methods to be implemented are documented in _Adding Data, _Selecting Data_, _Updating Data, and _Removing Data_.
+
+Information on the types of HTTP requests, including GET and POST, can be found [here](https://www.w3schools.com/tags/ref_httpmethods.asp).
+
+Note: You can design an API where reads and changes are processed only GET handlers but that is not conventional. According to [Wikipedia](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods):
+
+>The GET method requests a representation of the specified resource. Requests using GET should only retrieve data and should have no other effect.
+
 ## Setup
 
 At the top of _app.js_ file, require the MemberDao module you created earlier like this:
@@ -22,23 +34,13 @@ app.use(express.json());
 
 The app.use loads feature where incoming requests (except for GET requests) are parsed for JSON data. The feature is provided by [express.json](https://expressjs.com/en/api.html#express.json).
 
-## Designing an API
-
-Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change.
-
-Information on the types of HTTP requests, including GET and POST, can be found [here](https://www.w3schools.com/tags/ref_httpmethods.asp).
-
-Note: You can design an API where reads and changes are processed only GET handlers but that is not conventional. According to [Wikipedia](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods):
-
->The GET method requests a representation of the specified resource. Requests using GET should only retrieve data and should have no other effect.
-
 ## Selecting Data
 
 ### Selecting One Row
 
 In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.get.method) to process a GET request at the path _/getMember_.
 
-You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string a query parameter called _id_. This is the member id to select from the database.
+You must be able to process the request for a query string. The you must process the string for a query parameter called _id_. This is the member id to select from the database.
 
 The server should return a JSON formatted response with the structure below
 
