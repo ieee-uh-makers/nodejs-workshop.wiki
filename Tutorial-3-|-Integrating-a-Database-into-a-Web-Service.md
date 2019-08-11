@@ -89,20 +89,21 @@ app.get('/getMembers', function(req, res) {
     let result = {
         resource: null,
         status: "good",
+        statusDetails: ""
     };
 
-    MemberDao.selectAll().then(function(rows) {
-        if (rows) {
+    MemberDao.selectAll()
+        .then(function(rows) {
             result.resource = rows;
-            result.statusDetails = "Search completed."
-        } else {
+            result.statusDetails = "Search completed.";
+            res.send(result);
+        })
+        .catch(function(error) {
             result.resource = null;
             result.status = 'bad';
-            result.statusDetails = "A database error happened during the search."
-        }
-
-        res.send(result);
-    });
+            result.statusDetails = "A database error happened during the search.";
+            res.send(result);
+        });
 });
 ```
 
@@ -115,3 +116,43 @@ In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.post.m
 You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string a query parameter called _id_. This is the member id to select from the database.
 
 The server should return a JSON formatted response with the structure below
+
+```js
+{
+  resource: [ ... ], // an object representing the row that was updated.
+                     // the object should at least possess an 'id' property
+
+  status: "good",    // possible values are 'good' or 'bad'
+
+  statusDetails: "Row updated."
+}
+```
+
+```js
+app.post('/updateMember', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    let id = req.query.id;
+    let name = req.query.name;
+
+    MemberDao.update(id, name)
+        .then(function(dbResult) {
+            result.resource = {
+                id: id,
+                name: name
+            };
+
+            result.statusDetails = "Row updated."
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened during the row update."
+        });
+
+        res.send(result);
+});
+```
