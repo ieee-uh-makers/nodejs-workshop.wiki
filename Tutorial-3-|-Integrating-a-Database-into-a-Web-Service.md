@@ -234,7 +234,7 @@ app.post('/updateMember', function(req, res) {
 });
 ```
 
-## Removing Data
+## Deleting Data
 
 In the _app.js_ file, use [app.post](https://expressjs.com/en/api.html#app.post.method) to process a POST request at the path _/removeMember_.
 
@@ -280,3 +280,23 @@ app.get('/removeMember', function(req, res) {
         });
 });
 ```
+
+## Final Code Review
+
+The code discussed on this page is given below so you can check your work.
+
+<details>
+  <summary>app.js</summary>
+  <p>
+
+```js
+
+```
+  </p>
+</details>
+
+## Summary
+* You enabled the [express.json](https://expressjs.com/en/api.html#express.json) feature so the body content of POST requests is automatically parsed for JSON data.
+* You implemented API methods for adding, selecting, updating, and deleting data.
+* You used [req.query](https://expressjs.com/en/api.html#req.query) to process GET for user supplied parameters.
+* You used [req.body](https://expressjs.com/en/api.html#req.body) to POST requests for user supplied parameters.
