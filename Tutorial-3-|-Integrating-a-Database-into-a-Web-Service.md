@@ -6,7 +6,7 @@ You created a database and a table. You also created a module with functions to 
 
 Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change. The API must be able to process the [query string](https://en.wikipedia.org/wiki/Query_string) of a GET request for parameters supplied by the user. The API must be able to process the body content of a POST request for JSON encoded parameters supplied by the user.
 
-The API methods to be implemented are documented in _Adding Data, _Selecting Data_, _Updating Data, and _Removing Data_.
+The API methods to be implemented are documented in _Adding Data_, _Selecting Data_, _Updating Data, and _Removing Data_.
 
 Information on the types of HTTP requests, including GET and POST, can be found [here](https://www.w3schools.com/tags/ref_httpmethods.asp).
 
