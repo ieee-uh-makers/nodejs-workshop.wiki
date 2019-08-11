@@ -34,6 +34,54 @@ app.use(express.json());
 
 The app.use loads feature where incoming requests (except for GET requests) are parsed for JSON data. The feature is provided by [express.json](https://expressjs.com/en/api.html#express.json).
 
+## Adding Data
+
+In the _app.js_ file, use [app.post](https://expressjs.com/en/api.html#app.post.method) to process a POST request at the path _/addMember_.
+
+You must be able to process the request for JSON encoded parameters in the request body. The request must supply an _id_ parameter. This is the member id to select from the database.
+
+The server should return a JSON formatted response with the structure below
+
+```js
+{
+  resource: [ ... ], // an object representing the row that was added.
+                     // the object should at least possess an 'id' property
+
+  status: "good",    // possible values are 'good' or 'bad'
+
+  statusDetails: "Row inserted."
+}
+```
+
+The code should look like this:
+
+```js
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    let name = req.query.name;
+
+    MemberDao.insert(id)
+        .then(function(dbResult) {
+            result.resource = {
+                id: dbResult.insertId,
+                name: name
+            };
+            result.statusDetails = "Row inserted.";
+
+            res.send(result);
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened while inserting the row.";
+
+            res.send(result);
+        });
+```
+
 ## Selecting Data
 
 ### Selecting One Row
@@ -143,7 +191,7 @@ You can test the API method by opening http://localhost:3000/getMembers in a web
 
 In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.post.method) to process a POST request at the path _/updateMember_.
 
-You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string a query parameter called _id_. This is the member id to select from the database.
+You must be able to process the request for JSON encoded parameters in the request body. The request must supply an _id_ parameter. This is the member id to update in the database.
 
 The server should return a JSON formatted response with the structure below
 
