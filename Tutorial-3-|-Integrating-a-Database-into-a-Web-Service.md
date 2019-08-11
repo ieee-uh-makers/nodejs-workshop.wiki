@@ -43,18 +43,28 @@ app.get('/getMember', function(req, res) {
         status: "good",
     };
 
-    MemberDao.select(req.query.id).then(function(row) {
-        if (row) {
-            result.resource = row;
-            result.statusDetails = "Row found."
-        } else {
+    let id = req.query.id;
+
+    MemberDao.select(id)
+        .then(function(row) {
+            if (row) {
+                result.resource = row;
+                result.statusDetails = "Row found."
+            } else {
+                result.resource = null;
+                result.status = 'bad';
+                result.statusDetails = "Row not found."
+            }
+    
+            res.send(result);
+        })
+        .catch(function(error) {
             result.resource = null;
             result.status = 'bad';
-            result.statusDetails = "Row not found."
-        }
+            result.statusDetails = "A database error happened during the search.";
 
-        res.send(result);
-    });
+            res.send(result);
+        });
 });
 ```
 
@@ -96,12 +106,14 @@ app.get('/getMembers', function(req, res) {
         .then(function(rows) {
             result.resource = rows;
             result.statusDetails = "Search completed.";
+
             res.send(result);
         })
         .catch(function(error) {
             result.resource = null;
             result.status = 'bad';
             result.statusDetails = "A database error happened during the search.";
+
             res.send(result);
         });
 });
@@ -128,6 +140,8 @@ The server should return a JSON formatted response with the structure below
 }
 ```
 
+The code should look like this:
+
 ```js
 app.post('/updateMember', function(req, res) {
     let result = {
@@ -145,14 +159,16 @@ app.post('/updateMember', function(req, res) {
                 name: name
             };
 
-            result.statusDetails = "Row updated."
+            result.statusDetails = "Row updated.";
+
+            res.send(result);
         })
         .catch(function(error) {
             result.resource = null;
             result.status = 'bad';
             result.statusDetails = "A database error happened during the row update."
-        });
 
-        res.send(result);
+            res.send(result);
+        });
 });
 ```
