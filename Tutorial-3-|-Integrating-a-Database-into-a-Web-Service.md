@@ -22,7 +22,7 @@ The server should return a JSON formatted response with the structure below
 
 ```js
 {
-  resource: { ... }, // possible values are the row object or null on failure
+  resource: { ... }, // possible values are a row object on success or null on failure
   status: "good",    // possible values are 'good' or 'bad'
   statusDetails: "Row found."
 }
@@ -43,6 +43,7 @@ app.get('/getMember', function(req, res) {
             result.statusDetails = "Row found."
         } else {
             result.resource = null;
+            result.status = 'bad';
             result.statusDetails = "Row not found."
         }
 
@@ -52,3 +53,41 @@ app.get('/getMember', function(req, res) {
 ```
 
 You can test the API method by opening [http://localhost:3000/getMember?id=1](http://localhost:3000/getMember?id=1) in a web browser. You may changed the _id_ query parameter to whatever you want it to be.
+
+### Selecting Many Rows
+
+In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.get.method) to process a GET request at the path _/getMembers_.
+
+The server should return a JSON formatted response with the structure below
+
+```js
+{
+  resource: [ ... ], // possible values are an array of row objects on success or null on failure
+  status: "good",    // possible values are 'good' or 'bad'
+  statusDetails: "Row found."
+}
+```
+
+The code should look like this:
+
+```js
+app.get('/getMembers', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    MemberDao.selectAll().then(function(rows) {
+        if (rows) {
+            result.resource = rows;
+            result.statusDetails = "Search completed."
+        } else {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened during the search."
+        }
+
+        res.send(result);
+    });
+});
+```
