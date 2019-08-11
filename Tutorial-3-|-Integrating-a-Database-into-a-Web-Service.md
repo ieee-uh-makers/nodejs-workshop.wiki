@@ -4,7 +4,7 @@ You created a database and a table. You also created a module with functions to 
 
 ## Designing an API
 
-Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change. The API must be able to process the [query string](https://en.wikipedia.org/wiki/Query_string) of a GET request for parameters supplied by the user. The API must be able to process the body content of a POST request for JSON encoded parameters supplied by the user.
+Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, a request to update or delete data is considered a data change request. The API must be able to process the [query string](https://en.wikipedia.org/wiki/Query_string) of a GET request for parameters supplied by the user. The API must be able to process the body content of a POST request for JSON encoded parameters supplied by the user.
 
 The API methods to be implemented are documented in _Adding Data_, _Selecting Data_, _Updating Data_, and _Removing Data_.
 
