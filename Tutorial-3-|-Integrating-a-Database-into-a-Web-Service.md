@@ -52,6 +52,14 @@ app.get('/getMember', function(req, res) {
 });
 ```
 
+The [res.send](https://expressjs.com/en/api.html#res.send) function converts the object into a JSON string and ends the response so you don't use [res.write](https://nodejs.org/api/http.html#http_response_write_chunk_encoding_callback) and [res.end](https://expressjs.com/en/api.html#res.end) as shown below:
+
+```js
+let json = JSON.stringify(result);
+res.write(json); // writes data
+res.end(); // ends the response
+```
+
 You can test the API method by opening http://localhost:3000/getMember?id=1 in a web browser. You may changed the _id_ query parameter to whatever you want it to be.
 
 ### Selecting Many Rows
