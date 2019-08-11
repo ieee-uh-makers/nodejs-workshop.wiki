@@ -6,15 +6,29 @@ You created a database and a table. You also created a module with functions to 
 
 At the top of _app.js_ file, require the MemberDao module you created earlier like this:
 
-```
+```js
 const MemberDao = require('./MemberDao.js');
 ```
+
+Add the _app.use_ line below and make sure it comes after the line where the _app_ variable is defined:
+
+```js
+const app = express();
+
+// ...
+
+app.use(express.json());
+```
+
+The app.use loads feature where incoming requests (except for GET requests) are parsed for JSON data. The feature is provided by [express.json](https://expressjs.com/en/api.html#express.json).
 
 ## Designing an API
 
 Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change.
 
 Information on the types of HTTP requests, including GET and POST, can be found [here](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods).
+
+Note: You can design an API where reads and changes are processed only GET handlers but that is not [conventional](https://www.w3schools.com/tags/ref_httpmethods.asp).
 
 ## Selecting Data
 
