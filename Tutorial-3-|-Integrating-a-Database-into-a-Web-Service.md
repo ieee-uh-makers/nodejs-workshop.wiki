@@ -233,3 +233,50 @@ app.post('/updateMember', function(req, res) {
         });
 });
 ```
+
+## Removing Data
+
+In the _app.js_ file, use [app.post](https://expressjs.com/en/api.html#app.post.method) to process a POST request at the path _/removeMember_.
+
+You must be able to process the request for JSON encoded parameters in the request body. The request must supply an _id_ parameter. This is the member id to remove from the database.
+
+The server should return a JSON formatted response with the structure below
+
+```js
+{
+  resource: [ ... ], // an object representing the row that was added.
+                     // the object should at least possess an 'id' property
+
+  status: "good",    // possible values are 'good' or 'bad'
+
+  statusDetails: "Row removed."
+}
+```
+
+The code should look like this:
+
+```js
+app.get('/removeMember', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    let row = req.body;
+
+    MemberDao.remove(row.id)
+        .then(function(dbResult) {
+            result.resource = row;
+            result.statusDetails = "Row inserted.";
+
+            res.send(result);
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened while inserting the row.";
+
+            res.send(result);
+        });
+});
+```
