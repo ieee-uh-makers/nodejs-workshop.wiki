@@ -26,9 +26,11 @@ The app.use loads feature where incoming requests (except for GET requests) are 
 
 Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change.
 
-Information on the types of HTTP requests, including GET and POST, can be found [here](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods).
+Information on the types of HTTP requests, including GET and POST, can be found [here](https://www.w3schools.com/tags/ref_httpmethods.asp).
 
-Note: You can design an API where reads and changes are processed only GET handlers but that is not [conventional](https://www.w3schools.com/tags/ref_httpmethods.asp).
+Note: You can design an API where reads and changes are processed only GET handlers but that is not conventional. According to [Wikipedia](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods):
+
+>The GET method requests a representation of the specified resource. Requests using GET should only retrieve data and should have no other effect.
 
 ## Selecting Data
 
