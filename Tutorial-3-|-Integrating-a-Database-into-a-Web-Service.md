@@ -12,7 +12,7 @@ const MemberDao = require('./MemberDao.js');
 
 ## Designing an API
 
-Design an [Remote Procedural Call (RPC) style](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change.
+Design an [Remote Procedural Call (RPC) style API](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change.
 
 Information on the types of HTTP requests, including GET and POST, can be found [here](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods).
 
@@ -149,16 +149,11 @@ app.post('/updateMember', function(req, res) {
         status: "good",
     };
 
-    let id = req.query.id;
-    let name = req.query.name;
+    let row = req.body;
 
     MemberDao.update(id, name)
         .then(function(dbResult) {
-            result.resource = {
-                id: id,
-                name: name
-            };
-
+            result.resource = row;
             result.statusDetails = "Row updated.";
 
             res.send(result);
