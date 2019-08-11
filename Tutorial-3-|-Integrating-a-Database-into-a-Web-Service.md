@@ -10,6 +10,12 @@ At the top of _app.js_ file, require the MemberDao module you created earlier li
 const MemberDao = require('./MemberDao.js');
 ```
 
+## Designing an API
+
+Design an [Remote Procedural Call (RPC) style](https://blog.jscrambler.com/rpc-style-vs-rest-web-apis/) where data read requests are processed with GET handlers and data change requests are processed with POST handlers. In this design, an updated or deleted row in the database is considered a data change.
+
+Information on the types of HTTP requests, including GET and POST, can be found [here](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods).
+
 ## Selecting Data
 
 ### Selecting One Row
@@ -100,4 +106,12 @@ app.get('/getMembers', function(req, res) {
 });
 ```
 
-You can test the API method by opening http://localhost:3000/getMembers in a web browser. 
+You can test the API method by opening http://localhost:3000/getMembers in a web browser.
+
+## Updating Data
+
+In the _app.js_ file, use [app.get](https://expressjs.com/en/api.html#app.post.method) to process a POST request at the path _/updateMember_.
+
+You must be able to process the request for a [query string](https://en.wikipedia.org/wiki/Query_string). The you must process the string a query parameter called _id_. This is the member id to select from the database.
+
+The server should return a JSON formatted response with the structure below
