@@ -71,7 +71,7 @@ const app = express();
 app.use(express.static('www/dist'));
 ```
 
-Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically try loading an _index.html_ at that path and succeed. You should see your Vue.js template app welcoming you again.
+Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically load an _index.html_ at that path and succeed. You should see your Vue.js template app welcoming you again.
 
 
 
