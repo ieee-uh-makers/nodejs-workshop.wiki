@@ -16,4 +16,4 @@ Create a new Vue.js project in the directory _www_.
 npx @vue/cli create wwww
 ```
 
-You should see a new folder called _www_.
+If prompted for a _preset_, select the default one (for babel/eslint).
