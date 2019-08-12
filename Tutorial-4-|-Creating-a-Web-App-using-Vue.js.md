@@ -24,5 +24,5 @@ To see what the app looks like, enter these commands into the terminal:
 
 ```sh
 cd www
-npm run server
+npm run serve
 ```
