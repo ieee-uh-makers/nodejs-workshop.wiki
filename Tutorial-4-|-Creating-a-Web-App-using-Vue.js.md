@@ -6,7 +6,7 @@ You created an web API for inserting, selecting, updating, and deleting data fro
 
 Design the user interface using a framework called Vue.js and a set of [responsive](https://www.smashingmagazine.com/2011/01/guidelines-for-responsive-web-design/) components from [BootstrapVue](https://bootstrap-vue.js.org/).
 
-The code for the interface can be written in [ECMAScript 2016](https://www.ecma-international.org/ecma-262/7.0/) (a recent version of Javascript). However, the code must be translated into code compatible with older browsers that do not support this version of ECMAScript.
+The code for the interface can be written in [ECMAScript 2016](https://www.ecma-international.org/ecma-262/7.0/) (a recent version of Javascript). However, the code must be translated into code compatible with older browsers that do not support this version of ECMAScript. [Babel](https://babeljs.io/) can be used as the translator.
 
 ## Installing Vue.js
 
