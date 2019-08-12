@@ -17,3 +17,12 @@ npx @vue/cli create wwww
 ```
 
 If prompted for a _preset_, select the default one (for babel/eslint).
+
+This will install a Vue.js template app in the _www_ directory that you can customize and extend.
+
+To see what the app looks like, enter these commands into the terminal:
+
+```sh
+cd www
+npm run server
+```
