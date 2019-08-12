@@ -59,4 +59,11 @@ npx vue-cli-service build
 
 Both translations create a _/www/dist_ folder with static or fixed-content files we need to Node.js to serve.
 
-### Serving static files with Node.js
+### Serving Static files with Node.js
+
+Configure Node.js to use [express.static](https://expressjs.com/en/starter/static-files.html) to serve static files in the _/www/dist_ folder:
+
+```js
+app.use(express.static('www/dist'));
+```
+
