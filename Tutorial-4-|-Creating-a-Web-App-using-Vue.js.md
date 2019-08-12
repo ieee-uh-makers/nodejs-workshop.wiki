@@ -40,3 +40,17 @@ The terminal will invite you to open http://localhost:8080/ in your web browser.
 The `npm run serve` command uses the [serve](https://www.npmjs.com/package/serve) package instead of your Node.js code to serve the app over the network but it won't serve your web API. You want Node.js serve the app and the API so you don't have to maintain two web servers. You must integrate the Vue.js app with Node.js.
 
 The `npm run serve` command translates ECMAScript2016+ code into code compatible with older browsers using _Babel_ prior to serving the app. The translated code is not permanently stored on your computer after the _serve_ command ends. You want a permanent copy of the translated code that you can serve with Node.js.
+
+Use the _vue-cli-service_ command to translate the Vue.js app code and have it include debugging information:
+
+```sh
+npx vue-cli-service build --mode development
+```
+
+The _vue-cli-service_ uses Babel by default to translate to the code. You must run this command every time you make a change to your Vue.js app.
+
+If you wanted to translate the code to a version where debugging information is not important but saving disk space is then run this command:
+
+```sh
+npx vue-cli-service build
+```
