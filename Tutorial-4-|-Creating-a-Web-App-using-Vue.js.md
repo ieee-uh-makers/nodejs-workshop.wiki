@@ -6,6 +6,8 @@ You created an web API for inserting, selecting, updating, and deleting data fro
 
 Design the user interface using a framework called Vue.js and a set of [responsive](https://www.smashingmagazine.com/2011/01/guidelines-for-responsive-web-design/) components from [BootstrapVue](https://bootstrap-vue.js.org/).
 
+The code for the interface can be written in [ECMAScript 2016](https://www.ecma-international.org/ecma-262/7.0/) (a recent version of Javascript) but the code must be translated into code compatible with browsers supporting older versions of Javascript.
+
 ## Installing Vue.js
 
 In WebStorm, right-click the _root folder_ of your project and click _Open in Terminal_.
@@ -32,3 +34,9 @@ npm run serve
 The terminal will invite you to open http://localhost:8080/ in your web browser. You should see this:
 
 ![New App](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/vue-newapp.PNG)
+
+## Integrating Vue.js app with Node.js
+
+The `npm run serve` uses the [serve](https://www.npmjs.com/package/serve) package instead of your Node.js code to serve the app over the network but it won't serve your web API. You want Node.js serve the app and the API so you don't have to maintain two web servers. You must integrate the Vue.js app with Node.js.
+
+Integrating Vue.js with Node.js (or any web server in general) involves translating
