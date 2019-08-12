@@ -26,3 +26,5 @@ To see what the app looks like, enter these commands into the terminal:
 cd www
 npm run serve
 ```
+
+The terminal will invite you to open http://localhost:8080/ in your web browser. You should see this:
