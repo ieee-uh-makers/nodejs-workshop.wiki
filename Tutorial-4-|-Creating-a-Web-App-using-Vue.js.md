@@ -37,6 +37,6 @@ The terminal will invite you to open http://localhost:8080/ in your web browser.
 
 ## Integrating Vue.js app with Node.js
 
-The `npm run serve` uses the [serve](https://www.npmjs.com/package/serve) package instead of your Node.js code to serve the app over the network but it won't serve your web API. You want Node.js serve the app and the API so you don't have to maintain two web servers. You must integrate the Vue.js app with Node.js.
+The `npm run serve` command uses the [serve](https://www.npmjs.com/package/serve) package instead of your Node.js code to serve the app over the network but it won't serve your web API. You want Node.js serve the app and the API so you don't have to maintain two web servers. You must integrate the Vue.js app with Node.js.
 
-Integrating Vue.js with Node.js (or any web server in general) involves translating
+The `npm run serve` command translates ECMAScript2016+ code into code compatible with older browsers using _Babel_ prior to serving the app. The translated code is not permanently stored on your computer after the _serve_ command ends. You want a permanent copy of the translated code that you can serve with Node.js.
