@@ -8,3 +8,12 @@ Design the user interface using a framework called Vue.js and a set of [responsi
 
 ## Installing Vue.js
 
+In WebStorm, right-click the _root folder_ of your project and click _Open in Terminal_.
+
+Create a new Vue.js project in the directory www.
+
+```sh
+npx @vue/cli create wwww
+```
+
+You should see a new folder called _www_.
