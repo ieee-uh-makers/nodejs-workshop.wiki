@@ -71,7 +71,30 @@ const app = express();
 app.use(express.static('www/dist'));
 ```
 
-Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically load an _index.html_ at that path and succeed. You should see your Vue.js template app welcoming you again.
+Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically load an _index.html_ at that path and succeed. You should see your Vue.js template app welcome you again.
 
+### Displaying data
+
+Display all the members in the database when the web browser loads the page at http://localhost:3000/. This is the _home_ page.
+
+In WebStorm, navigate to _/www/components_. Right-click the _/www/components_ node and click _New > Vue Component_. When prompted for a name, call the component _Members_.
+
+You should have a new component like this:
+
+```js
+<template>
+    
+</template>
+
+<script>
+    export default {
+        name: "Members"
+    }
+</script>
+
+<style scoped>
+
+</style>
+```
 
 
