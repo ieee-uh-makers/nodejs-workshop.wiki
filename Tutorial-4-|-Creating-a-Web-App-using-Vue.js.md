@@ -16,6 +16,8 @@ Create a new Vue.js project in the directory _www_.
 npx @vue/cli create www
 ```
 
+The `npx` tool was included in your installation of `npm` which was done in the first tutorial. The `npx` tool makes it easy to run commands from packages you download. If it can't find the package it will download the package and run the command without installing the package globally.
+
 If prompted for a _preset_, select the default one (for babel/eslint).
 
 This will install a Vue.js template app in the _www_ directory that you can customize and extend.
