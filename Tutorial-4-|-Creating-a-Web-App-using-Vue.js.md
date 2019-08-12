@@ -28,3 +28,5 @@ npm run serve
 ```
 
 The terminal will invite you to open http://localhost:8080/ in your web browser. You should see this:
+
+![New App](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/vue-newapp.PNG)
