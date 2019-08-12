@@ -13,7 +13,7 @@ In WebStorm, right-click the _root folder_ of your project and click _Open in Te
 Create a new Vue.js project in the directory _www_.
 
 ```sh
-npx @vue/cli create wwww
+npx @vue/cli create www
 ```
 
 If prompted for a _preset_, select the default one (for babel/eslint).
