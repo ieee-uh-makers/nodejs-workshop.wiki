@@ -2,6 +2,8 @@
 
 You created an web API for inserting, selecting, updating, and deleting data from a database. In this tutorial, you will create a web app that uses the API you created.
 
+This tutorial has been adapted from Angular 2's [Tour of Heroes](https://angular.io/tutorial) app.
+
 ## Designing the user interface
 
 Design the user interface using a framework called Vue.js and a set of [responsive](https://www.smashingmagazine.com/2011/01/guidelines-for-responsive-web-design/) components from [BootstrapVue](https://bootstrap-vue.js.org/).
@@ -73,7 +75,7 @@ app.use(express.static('www/dist'));
 
 Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically load an _index.html_ at that path and succeed. You should see your Vue.js template app welcome you again.
 
-### Displaying data
+### Displaying a List
 
 Display all the members in the database when the web browser loads the page at http://localhost:3000/. This is the _home_ page.
 
@@ -97,4 +99,43 @@ You should have a new component like this:
 </style>
 ```
 
+### List members with v-for
 
+In the template section of the new component, make the following changes:
+
+* Add a <h2> at the top
+* Below it add an HTML unordered list (<ul>)
+* Insert an <li> within the <ul> that displays properties of a member.
+* Add CSS classes for styling (you'll add the CSS styles soon).
+
+Make it look like this:
+
+```js
+<template>
+    <h2>Our Members</h2>
+
+    <ul>
+        <li>
+            <span class="badge">{{ member.id }}</span> {{ member.name }}
+        </li>
+    </ul>
+</template>
+
+<script>
+    export default {
+        name: "Members"
+    }
+</script>
+
+<style scoped>
+    .badge { }
+</style>
+```
+
+That shows one member. To list them all add a `v-for` to the `<li>` to iterate through the list of members:
+
+```js
+<li v-for="member in members">
+```
+
+The [v-for](https://vuejs.org/v2/guide/list.html) is a View.js directive for rendering a list of items based on an array.
