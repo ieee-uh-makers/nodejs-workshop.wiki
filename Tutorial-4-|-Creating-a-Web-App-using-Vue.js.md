@@ -31,7 +31,7 @@ cd www
 npm run serve
 ```
 
-The terminal will invite you to open http://localhost:8080/ in your web browser. You should see this:
+The terminal will invite you to open http://localhost:8080/ in your web browser. You should see your app welcoming you as shown below:
 
 ![New App](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/vue-newapp.PNG)
 
@@ -49,7 +49,7 @@ Use the _vue-cli-service_ command to translate the Vue.js app code and have it i
 npx vue-cli-service build --mode development
 ```
 
-The _vue-cli-service_ uses Babel by default to translate to the code. You must run this command every time you make a change to your Vue.js app.
+The _vue-cli-service_ uses Babel by default to translate the code. You must run this command every time you make a change to your Vue.js app.
 
 If you wanted to translate the code to a version where debugging information is not important but saving disk space is then run this command:
 
@@ -57,13 +57,21 @@ If you wanted to translate the code to a version where debugging information is 
 npx vue-cli-service build
 ```
 
-Both translations create a _/www/dist_ folder with static or fixed-content files we need to Node.js to serve.
+Both translations create a _/www/dist_ folder with static or fixed-content files you need Node.js to serve. You should see an _index.html_ file in the folder. This is the main file the web browser needs to load.
 
 ### Serving Static files with Node.js
 
-Configure Node.js to use [express.static](https://expressjs.com/en/starter/static-files.html) to serve static files in the _/www/dist_ folder:
+Configure Node.js to use [express.static](https://expressjs.com/en/starter/static-files.html) to serve static files in the _/www/dist_ folder. In your _app.js_ file, add the _app.use_ line below the line where _app_ is defined:
 
 ```js
+const app = express();
+
+// ...
+
 app.use(express.static('www/dist'));
 ```
+
+Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically try loading an _index.html_ at that path and succeed. You should see your Vue.js template app welcoming you again.
+
+
 
