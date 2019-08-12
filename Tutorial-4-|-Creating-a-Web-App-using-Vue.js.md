@@ -139,3 +139,9 @@ That shows one member. To list them all add a `v-for` to the `<li>` to iterate t
 ```
 
 The [v-for](https://vuejs.org/v2/guide/list.html) is a View.js directive for rendering a list of items based on an array.
+
+The syntax is as follows:
+
+* `li` is the host element
+* `members` holds the members list from the _script_ section of the component.
+* `member` holds the current member object for each iteration through the list.
