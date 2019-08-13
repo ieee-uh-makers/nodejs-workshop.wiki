@@ -406,3 +406,9 @@ a {
   </p>
 </details>
 
+## Summary
+
+* You created an initial app structure the `vue/cli` command.
+* You learned how to translate modern ECMAScript code to code compatible with older browsers
+* You learned that Vue components display data.
+* You learned how to change the app title and manage application wide CSS styles.
