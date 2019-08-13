@@ -339,13 +339,18 @@ app.get('/removeMember', function(req, res) {
 <template>
   <div id="app">
     <img alt="Vue logo" src="./assets/logo.png">
-    <h1>IEEE UH Makers Portal</h1>
+    <h1>{{ title }}</h1>
   </div>
 </template>
 
 <script>
 export default {
   name: 'app',
+  data: function() {
+    return {
+      title: 'IEEE UH Makers Portal'
+    }
+  },
   components: {
   }
 }
@@ -379,6 +384,7 @@ a {
   color: #42b983;
 }
 </style>
+
 ```
   </p>
 </details>
