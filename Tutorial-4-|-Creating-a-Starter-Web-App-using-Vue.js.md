@@ -95,30 +95,33 @@ Open the _/www/public/index.html_ file and replace the contents of the `<title>`
 
 Open the _/www/src/App.vue_ file.
 
-In the _template_ section, replace the `HelloWorld` tag with an `h1` tag. Make the section look like this:
+In the _template_ section, remove the line containing the `HelloWorld` tag. Make the section look like this:
 
 ```html
 <template>
   <div id="app">
     <img alt="Vue logo" src="./assets/logo.png">
-    <h1>IEEE UH Makers Portal</h1>
+    <h1>{{ title }}</h1>
   </div>
 </template>
 ```
 
-You can keep the logo for decoration.
-
-In the _script_ section of the same file, remove the `import HelloWorld` line and remove `HelloWorld` from the _components_ array. The section should look like this:
+In the _script_ section, remove the `import HelloWorld` line and remove `HelloWorld` from the _components_ array. Then add a _data_ property called title. Make the section look like this:
 
 ```js
-<script>
 export default {
   name: 'app',
+  data: function() {
+    return {
+      title: 'IEEE UH Makers Portal'
+    }
+  },
   components: {
   }
 }
-</script>
 ```
+
+The double curly braces are Vue's [text interpolation syntax](https://vuejs.org/v2/guide/syntax.html). The syntax puts the value of the title inside the `h1` tag.
 
 ### Managing the App Styles
 
@@ -411,4 +414,4 @@ a {
 * You created an initial app structure the `vue/cli` command.
 * You learned how to translate modern ECMAScript code to code compatible with older browsers
 * You learned that Vue components display data.
-* You learned how to change the app title and manage application wide CSS styles.
+* You used the double curly braces of interpolation to display the app title.
