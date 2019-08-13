@@ -6,7 +6,7 @@ This tutorial has been adapted from Angular 2's [Tour of Heroes](https://angular
 
 ## Designing the user interface
 
-Design the user interface using a framework called Vue.js and a set of [responsive](https://www.smashingmagazine.com/2011/01/guidelines-for-responsive-web-design/) components from [BootstrapVue](https://bootstrap-vue.js.org/).
+Design the user interface using a framework called [Vue.js](https://vuejs.org/).
 
 The code for the interface can be written in [ECMAScript 2016](https://www.ecma-international.org/ecma-262/7.0/) (a recent version of Javascript). However, the code must be translated into code compatible with older browsers that do not support this version of ECMAScript. [Babel](https://babeljs.io/) can be used as the translator.
 
@@ -41,7 +41,7 @@ The terminal will invite you to open http://localhost:8080/ in your web browser.
 
 The `npm run serve` command uses the [serve](https://www.npmjs.com/package/serve) package instead of your Node.js code to serve the app over the network but it won't serve your web API. You want Node.js serve the app and the API so you don't have to maintain two web servers. You must integrate the Vue.js app with Node.js.
 
-### Translating Javascript Code
+## Translating Javascript Code
 
 The `npm run serve` command translates ECMAScript2016+ code into code compatible with older browsers using _Babel_ prior to serving the app. The translated code is not permanently stored on your computer after the _serve_ command ends. You want a permanent copy of the translated code that you can serve with Node.js.
 
@@ -61,7 +61,7 @@ npx vue-cli-service build
 
 Both translations create a _/www/dist_ folder with static or fixed-content files you need Node.js to serve. You should see an _index.html_ file in the folder. This is the main file the web browser needs to load.
 
-### Serving Static Files with Node.js
+## Serving Static Files with Node.js
 
 Configure Node.js to use [express.static](https://expressjs.com/en/starter/static-files.html) to serve static files in the _/www/dist_ folder. In your _app.js_ file, add the _app.use_ line below the line where _app_ is defined:
 
@@ -75,73 +75,4 @@ app.use(express.static('www/dist'));
 
 Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically load an _index.html_ at that path and succeed. You should see your Vue.js template app welcome you again.
 
-### Displaying a List
 
-Display all the members in the database when the web browser loads the page at http://localhost:3000/. This is the _home_ page.
-
-In WebStorm, navigate to _/www/components_. Right-click the _/www/components_ node and click _New > Vue Component_. When prompted for a name, call the component _Members_.
-
-You should have a new component like this:
-
-```js
-<template>
-    
-</template>
-
-<script>
-    export default {
-        name: "Members"
-    }
-</script>
-
-<style scoped>
-
-</style>
-```
-
-### List members with v-for
-
-In the template section of the new component, make the following changes:
-
-* Add a &lt;h2&gt; at the top
-* Below it add an HTML unordered list &lt;ul&gt;)
-* Insert an &lt;li&gt; within the &lt;ul&gt; that displays properties of a member.
-* Add CSS classes for styling (you'll add the CSS styles soon).
-
-Make it look like this:
-
-```js
-<template>
-    <h2>Our Members</h2>
-
-    <ul>
-        <li>
-            <span class="badge">{{ member.id }}</span> {{ member.name }}
-        </li>
-    </ul>
-</template>
-
-<script>
-    export default {
-        name: "Members"
-    }
-</script>
-
-<style scoped>
-    .badge { }
-</style>
-```
-
-That shows one member. To list them all add a `v-for` to the `<li>` to iterate through the list of members:
-
-```js
-<li v-for="member in members">
-```
-
-The [v-for](https://vuejs.org/v2/guide/list.html) is a View.js directive for rendering a list of items based on an array.
-
-The syntax is as follows:
-
-* `li` is the host element
-* `members` holds the members list from the _script_ section of the component.
-* `member` holds the current member object for each iteration through the list.
