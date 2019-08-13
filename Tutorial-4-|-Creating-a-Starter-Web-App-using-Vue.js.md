@@ -103,9 +103,9 @@ You should have a new component like this:
 
 In the template section of the new component, make the following changes:
 
-* Add a <h2> at the top
-* Below it add an HTML unordered list (<ul>)
-* Insert an <li> within the <ul> that displays properties of a member.
+* Add a &lt;h2&gt; at the top
+* Below it add an HTML unordered list &lt;ul&gt;)
+* Insert an &lt;li&gt; within the &lt;ul&gt; that displays properties of a member.
 * Add CSS classes for styling (you'll add the CSS styles soon).
 
 Make it look like this:
