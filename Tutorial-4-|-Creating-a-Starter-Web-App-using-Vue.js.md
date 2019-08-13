@@ -87,21 +87,21 @@ Components are made up of three sections called _template_, _script_, and _style
 
 ### Updating the App title
 
-Open the _/www/public/index.html_ file and replace the contents of the `<title>` section with 'UH Makers Portal'.
+Open the _/www/public/index.html_ file and replace the contents of the `<title>` section with 'IEEE UH Makers Portal'.
 
 ```html
-<title>UH Makers Portal</title>
+<title>IEEE UH Makers Portal</title>
 ```
 
 Open the _/www/src/App.vue_ file.
 
-In the _template_ section, replace the `HelloWorld` tag with an `H1` tag. Make the section look like this:
+In the _template_ section, replace the `HelloWorld` tag with an `h1` tag. Make the section look like this:
 
 ```html
 <template>
   <div id="app">
     <img alt="Vue logo" src="./assets/logo.png">
-    <h1>UH Makers Portal</h1>
+    <h1>IEEE UH Makers Portal</h1>
   </div>
 </template>
 ```
@@ -152,7 +152,7 @@ a {
 }
 ```
 
-## Testing Your Changes
+### Testing Your Changes
 
 Open a terminal at _/www_ using WebStorm and run:
 
@@ -160,4 +160,6 @@ Open a terminal at _/www_ using WebStorm and run:
 npx vue-cli-service build --mode development
 ```
 
-Run _/app.js_ and open http://localhost:3000/ in your web browser to test if your changes worked.
+Run _/app.js_ and open http://localhost:3000/ in your web browser. You should see this:
+
+![Updated App](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/vue-newapp2.PNG)
