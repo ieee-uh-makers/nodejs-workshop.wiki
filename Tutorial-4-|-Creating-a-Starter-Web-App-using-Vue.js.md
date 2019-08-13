@@ -172,7 +172,7 @@ Re-run _/app.js_ and open http://localhost:3000/ in your web browser. You should
 The code discussed on this page is given below so you can check your work.
 
 <details>
-  <summary>/www/App.vue</summary>
+  <summary>/www/src/App.vue</summary>
   <p>
 
 ```js
