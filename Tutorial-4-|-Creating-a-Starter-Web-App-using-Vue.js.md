@@ -172,6 +172,163 @@ Re-run _/app.js_ and open http://localhost:3000/ in your web browser. You should
 The code discussed on this page is given below so you can check your work.
 
 <details>
+  <summary>/app.js</summary>
+  <p>
+
+```js
+const express = require('express');
+const app = express();
+const port = 3000;
+const MemberDao = require('./MemberDao.js');
+
+app.use(express.json());
+
+app.use(express.static('www/dist'));
+
+app.get('/', (req, res) => res.send('Hello World!'));
+
+app.listen(port, () => console.log(`Example app listening on port ${port}!`));
+
+app.get('/hello', function(req, res) {
+    res.send('Hello World!')
+});
+
+app.get('/goodbye', function(req, res) {
+    res.send('Goodbye!')
+});
+
+app.get('/addMember', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    let name = req.query.name;
+
+    MemberDao.insert(id)
+        .then(function(dbResult) {
+            result.resource = {
+                id: dbResult.insertId,
+                name: name
+            };
+            result.statusDetails = "Row inserted.";
+
+            res.send(result);
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened while inserting the row.";
+
+            res.send(result);
+        });
+});
+
+app.get('/getMember', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    let id = req.query.id;
+
+    MemberDao.select(id)
+        .then(function(row) {
+            if (row) {
+                result.resource = row;
+                result.statusDetails = "Row found."
+            } else {
+                result.resource = null;
+                result.status = 'bad';
+                result.statusDetails = "Row not found."
+            }
+
+            res.send(result);
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened during the search.";
+
+            res.send(result);
+        });
+});
+
+app.get('/getMembers', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+        statusDetails: ""
+    };
+
+    MemberDao.selectAll()
+        .then(function(rows) {
+            result.resource = rows;
+            result.statusDetails = "Search completed.";
+
+            res.send(result);
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened during the search.";
+
+            res.send(result);
+        });
+});
+
+app.post('/updateMember', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    let row = req.body;
+
+    MemberDao.update(id, name)
+        .then(function(dbResult) {
+            result.resource = row;
+            result.statusDetails = "Row updated.";
+
+            res.send(result);
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened during the row update."
+
+            res.send(result);
+        });
+});
+
+app.get('/removeMember', function(req, res) {
+    let result = {
+        resource: null,
+        status: "good",
+    };
+
+    let row = req.body;
+
+    MemberDao.remove(row.id)
+        .then(function(dbResult) {
+            result.resource = row;
+            result.statusDetails = "Row removed.";
+
+            res.send(result);
+        })
+        .catch(function(error) {
+            result.resource = null;
+            result.status = 'bad';
+            result.statusDetails = "A database error happened while removing the row.";
+
+            res.send(result);
+        });
+});
+```
+  </p>
+</details>
+
+<details>
   <summary>/www/src/App.vue</summary>
   <p>
 
