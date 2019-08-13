@@ -4,7 +4,7 @@ You created an web API for inserting, selecting, updating, and deleting data fro
 
 This tutorial has been adapted from Angular 2's [Tour of Heroes](https://angular.io/tutorial) app.
 
-## Designing the user interface
+## Designing the User Interface
 
 Design the user interface using a framework called [Vue.js](https://vuejs.org/).
 
@@ -95,12 +95,13 @@ Open the _/www/public/index.html_ file and replace the contents of the `<title>`
 
 Open the _/www/src/App.vue_ file.
 
-In the _template_ section, remove the line containing the `HelloWorld` tag so that the section looks like this:
+In the _template_ section, replace the `HelloWorld` tag with an `H1` tag. Make the section look like this:
 
 ```html
 <template>
   <div id="app">
     <img alt="Vue logo" src="./assets/logo.png">
+    <h1>UH Makers Portal</h1>
   </div>
 </template>
 ```
@@ -119,7 +120,7 @@ export default {
 </script>
 ```
 
-### Managing the app styles
+### Managing the App Styles
 
 Use the _style_ section in your _App.vue_ component to set application-wide styles.
 
@@ -151,4 +152,12 @@ a {
 }
 ```
 
-## Testing your changes
+## Testing Your Changes
+
+Open a terminal at _/www_ using WebStorm and run:
+
+```bash
+npx vue-cli-service build --mode development
+```
+
+Run _/app.js_ and open http://localhost:3000/ in your web browser to test if your changes worked.
