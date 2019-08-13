@@ -97,7 +97,7 @@ Open the _/www/src/App.vue_ file.
 
 In the _template_ section, remove the line containing the `HelloWorld` tag. Make the section look like this:
 
-```html
+```vue
 <template>
   <div id="app">
     <img alt="Vue logo" src="./assets/logo.png">
@@ -108,7 +108,8 @@ In the _template_ section, remove the line containing the `HelloWorld` tag. Make
 
 In the _script_ section, remove the `import HelloWorld` line and remove `HelloWorld` from the _components_ array. Then add a _data_ property called title. Make the section look like this:
 
-```js
+```vue
+<script>
 export default {
   name: 'app',
   data: function() {
@@ -119,6 +120,7 @@ export default {
   components: {
   }
 }
+</script>
 ```
 
 The double curly braces are Vue's [text interpolation syntax](https://vuejs.org/v2/guide/syntax.html). The syntax puts the value of the title inside the `h1` tag.
@@ -335,7 +337,7 @@ app.get('/removeMember', function(req, res) {
   <summary>/www/src/App.vue</summary>
   <p>
 
-```js
+```vue
 <template>
   <div id="app">
     <img alt="Vue logo" src="./assets/logo.png">
