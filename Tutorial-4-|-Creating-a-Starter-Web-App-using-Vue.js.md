@@ -43,7 +43,7 @@ The `npm run serve` command uses the [serve](https://www.npmjs.com/package/serve
 
 ## Translating Javascript Code
 
-The `npm run serve` command translates ECMAScript2016+ code into code compatible with older browsers using _Babel_ prior to serving the app. The translated code is not permanently stored on your computer after the _serve_ command ends. You want a permanent copy of the translated code that you can serve with Node.js.
+The `npm run serve` command translates ECMAScript 2016+ code into code compatible with older browsers using _Babel_ prior to serving the app. The translated code is not permanently stored on your computer after the _serve_ command ends. You want a permanent copy of the translated code that you can serve with Node.js.
 
 Use the _vue-cli-service_ command to translate the Vue.js app code and have it include debugging information:
 
@@ -75,4 +75,51 @@ app.use(express.static('www/dist'));
 
 Test your changes by opening http://localhost:3000/ in a web browser. Your web browser should automatically load an _index.html_ at that path and succeed. You should see your Vue.js template app welcome you again.
 
+## Vue Components
+
+The page you're viewing is the root view instance. The instance is controlled by a _component_ called called _App.vue_. 
+
+_Components_ are a fundamental building block of Vue applications. They display data on the screen, listen for user input, and take action based on that input.
+
+Components are made up of three sections called _template_, _script_, and _style_. 
+
+## Making Changes to the App
+
+### Updating the App title
+
+Open the _/www/public/index.html_ file and replace the contents of the `<title>` section with 'UH Makers Portal'.
+
+```html
+<title>UH Makers Portal</title>
+```
+
+Open the _/www/src/App.vue_ file.
+
+In the _template_ section, remove the line containing the `HelloWorld` tag so that the section looks like this:
+
+```html
+<template>
+  <div id="app">
+    <img alt="Vue logo" src="./assets/logo.png">
+  </div>
+</template>
+```
+
+You can keep the logo for decoration.
+
+In the _script_ section of the same file, remove the `import HelloWorld` line and remove `HelloWorld` from the _components_ array. The section should look like this:
+
+```js
+<script>
+export default {
+  name: 'app',
+  components: {
+  }
+}
+</script>
+```
+
+### Managing the app styles
+
+To manage CSS classes for styling your app, use the _style_ section. The starter app has a CSS #app selector defined with some styling properties. The #app selector styles the div element with the id 'app'.
 
