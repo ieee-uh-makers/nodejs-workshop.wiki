@@ -121,5 +121,34 @@ export default {
 
 ### Managing the app styles
 
-To manage CSS classes for styling your app, use the _style_ section. The starter app has a CSS #app selector defined with some styling properties. The #app selector styles the div element with the id 'app'.
+Use the _style_ section in your _App.vue_ component to set application-wide styles.
 
+Open the /www/src/components/HelloWorld.vue file. Copy the styles over  to the _style_ section in the _App.vue_ file. The _style_ section in the _App.vue_ file should look like this:
+
+```css
+#app {
+  font-family: 'Avenir', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 60px;
+}
+
+h3 {
+  margin: 40px 0 0;
+}
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+li {
+  display: inline-block;
+  margin: 0 10px;
+}
+a {
+  color: #42b983;
+}
+```
+
+## Testing your changes
