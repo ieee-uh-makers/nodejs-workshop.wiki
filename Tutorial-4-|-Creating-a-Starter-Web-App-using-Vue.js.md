@@ -106,7 +106,13 @@ In the _template_ section, remove the line containing the `HelloWorld` tag. Make
 </template>
 ```
 
-In the _script_ section, remove the `import HelloWorld` line and remove `HelloWorld` from the _components_ array. Then add a _data_ property called title. Make the section look like this:
+In the _script_ section, make the following changes:
+
+* Remove the `import HelloWorld` line
+* Remove the `HelloWorld` component from the _components_ array
+* Add a _data_ function to the default export that returns an object
+
+Make the section look like this:
 
 ```vue
 <script>
@@ -123,7 +129,7 @@ export default {
 </script>
 ```
 
-The double curly braces are Vue's [text interpolation syntax](https://vuejs.org/v2/guide/syntax.html). The syntax puts the value of the title inside the `h1` tag.
+The double curly braces in the template section are Vue's [text interpolation syntax](https://vuejs.org/v2/guide/syntax.html). The syntax puts the value of the title inside the `h1` tag.
 
 ### Managing the App Styles
 
