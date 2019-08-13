@@ -137,7 +137,8 @@ Use the _style_ section in your _App.vue_ component to set application-wide styl
 
 Open the /www/src/components/HelloWorld.vue file. Copy the styles over  to the _style_ section in the _App.vue_ file. The _style_ section in the _App.vue_ file should look like this:
 
-```css
+```vue
+<style>
 #app {
   font-family: 'Avenir', Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -164,6 +165,7 @@ li {
 a {
   color: #42b983;
 }
+</style>
 ```
 
 ### Testing Your Changes
