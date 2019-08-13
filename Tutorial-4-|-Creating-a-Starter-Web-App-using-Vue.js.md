@@ -1,6 +1,6 @@
-# Creating a Web App using Vue.js
+# Creating a Starter Web App using Vue.js
 
-You created an web API for inserting, selecting, updating, and deleting data from a database. In this tutorial, you will create a web app that uses the API you created.
+You created an web API for inserting, selecting, updating, and deleting data from a database. In this tutorial, you will create a starter web app that you'll extend in later tutorials. Your app will eventually use the web API you created.
 
 This tutorial has been adapted from Angular 2's [Tour of Heroes](https://angular.io/tutorial) app.
 
@@ -61,7 +61,7 @@ npx vue-cli-service build
 
 Both translations create a _/www/dist_ folder with static or fixed-content files you need Node.js to serve. You should see an _index.html_ file in the folder. This is the main file the web browser needs to load.
 
-### Serving Static files with Node.js
+### Serving Static Files with Node.js
 
 Configure Node.js to use [express.static](https://expressjs.com/en/starter/static-files.html) to serve static files in the _/www/dist_ folder. In your _app.js_ file, add the _app.use_ line below the line where _app_ is defined:
 
