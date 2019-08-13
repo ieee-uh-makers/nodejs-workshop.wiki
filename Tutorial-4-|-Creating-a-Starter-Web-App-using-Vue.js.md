@@ -139,14 +139,17 @@ Open the /www/src/components/HelloWorld.vue file. Copy the styles over  to the _
 h3 {
   margin: 40px 0 0;
 }
+
 ul {
   list-style-type: none;
   padding: 0;
 }
+
 li {
   display: inline-block;
   margin: 0 10px;
 }
+
 a {
   color: #42b983;
 }
@@ -160,6 +163,89 @@ Open a terminal at _/www_ using WebStorm and run:
 npx vue-cli-service build --mode development
 ```
 
-Run _/app.js_ and open http://localhost:3000/ in your web browser. You should see this:
+Re-run _/app.js_ and open http://localhost:3000/ in your web browser. You should see this:
 
 ![Updated App](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/vue-newapp2.PNG)
+
+## Final Code Review
+
+The code discussed on this page is given below so you can check your work.
+
+<details>
+  <summary>/www/App.vue</summary>
+  <p>
+
+```js
+<template>
+  <div id="app">
+    <img alt="Vue logo" src="./assets/logo.png">
+    <h1>IEEE UH Makers Portal</h1>
+  </div>
+</template>
+
+<script>
+export default {
+  name: 'app',
+  components: {
+  }
+}
+</script>
+
+<style>
+#app {
+  font-family: 'Avenir', Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-align: center;
+  color: #2c3e50;
+  margin-top: 60px;
+}
+
+h3 {
+  margin: 40px 0 0;
+}
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+li {
+  display: inline-block;
+  margin: 0 10px;
+}
+
+a {
+  color: #42b983;
+}
+</style>
+```
+  </p>
+</details>
+
+<details>
+  <summary>/www/public/index.html</summary>
+  <p>
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="<%= BASE_URL %>favicon.ico">
+    <title>IEEE UH Makers Portal</title>
+  </head>
+  <body>
+    <noscript>
+      <strong>We're sorry but www doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+  </body>
+</html>
+```
+  </p>
+</details>
+
