@@ -142,7 +142,7 @@ The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6
 
 The _get_ function takes two parameters called the _path_ and the _callback_ in that order. The [path](http://expressjs.com/en/api.html#path-examples) is a string and can contain wildcards. The _callback_ is a function you design. Callbacks are like tasks. Node.js will run a task when the time is right. Your callback expects two parameters. The _req_ parameter means request and _res_ parameter means response. The [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) parameters are passed to your function by _Express_ whether you need them or not. Notice you use the response parameter to send information back to the web browser.
 
-You call [listen](http://expressjs.com/en/api.html#app.listen) with the port number to start the web service:
+You call the app's [listen](http://expressjs.com/en/api.html#app.listen) function with the port number to start the web service:
 
 ```js
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
