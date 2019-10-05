@@ -89,7 +89,11 @@ app.get('/', (req, res) => res.send('Hello World!'));
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 ```
 
-This is enough code to create our first app. The app acts as a web service. If you _run_ the app.js file and point your web browser to the url:
+This is enough code to create our first app. The app acts as a web service. 
+
+## Running and Understanding the app.js File
+
+To _run_ your app.js file, go to Webstorm, right-click your app.js file and click _Run 'app.js'_. If you point your web browser to the url:
 
 http://localhost:3000
 
