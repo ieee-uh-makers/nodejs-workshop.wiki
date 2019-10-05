@@ -6,13 +6,14 @@ This tutorial provides an introduction to making a web service using Node.js. It
 
 ## Setting Up Your Development Environment
 
-Make sure your development environment is setup according to the article [here](home).
+Verify your development environment is setup according to the article [here](home).
 
 ## Creating a New Project in Web Storm
 
 Run WebStorm.
 
 ### Creating a New Project For The First Time
+
 If you haven't created a project before in WebStorm, you will see this page:
 
 ![Welcome](https://github.com/ieee-uh-makers/nodejs-workshop/blob/master/wiki-assets/webstorm-welcome.PNG)
@@ -55,11 +56,11 @@ We call the location of the files within the folder the _Project Folder's Root_.
 
 The _.idea_ folder contains WebStorm project settings. The _package.json_ file contains Node Package Manager (NPM) settings. NPM makes extending your project with other people's code easy.
 
-We'll add more files to the folder later.
+You'll add more files to the folder later.
 
 ## Adding Express.js
 
-To save time writing a web service, we will use a web framework by a project called [Express](https://expressjs.com/). According to the project:
+To save time writing a web service, you will use a web framework by a project called [Express](https://expressjs.com/). According to the project:
 
 > Express provides a thin layer of fundamental web application features, without obscuring Node.js features that you know and love
 
@@ -91,7 +92,7 @@ app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 This is enough code to create your first app. The app acts as a web service. 
 
-To _run_ your app, go to Webstorm, right-click your _app.js_ file and click _Run_. If you point your web browser to the url:
+Run your app. To do this in Webstorm, right-click your _app.js_ file and click _Run_. If you point your web browser to the url:
 
 http://localhost:3000
 
@@ -115,7 +116,7 @@ We call the _express_ constant like a function to create an [app](https://expres
 const app = express();
 ```
 
-Our app will listen to port 3000 for web requests by web browsers.
+Your app will listen to port 3000 for web requests by web browsers.
 
 ```js
 const port = 3000;
@@ -151,7 +152,7 @@ The second parameter of listen is a callback function we design. In this functio
 
 ## Extending the web service
 
-Let's extend the web service with two methods called _/hello_ and _/goodbye_. At the bottom of app.js, add this lines:
+Extend the web service with two methods called _/hello_ and _/goodbye_. At the bottom of app.js, add this lines:
 
 ```js
 app.get('/hello', function(req, res) { 
