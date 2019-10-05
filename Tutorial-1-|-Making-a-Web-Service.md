@@ -110,7 +110,7 @@ The _express_ constant holds a [function](https://expressjs.com/en/api.html#expr
 
 >Note: At the time of writing, Node.js is transitioning from using `require` to `import` for loading a module. The `import` keyword is experimental and not enabled by default so we will not tell Node.js to load modules that way. For more information about the `import` keyword, click [here](https://nodejs.org/api/esm.html#esm_introduction)
 
-We call the _express_ constant like a function to create an [app](https://expressjs.com/en/api.html#app) object.
+You call the _express_ constant like a function to create an [app](https://expressjs.com/en/api.html#app) object.
 
 ```js
 const app = express();
@@ -140,15 +140,15 @@ app.get('/', function(req, res) {
 
 The statement uses the [arrow function](https://learnersbucket.com/tutorials/es6/fat-arrow-function/) to compactly write a [function](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/function) expression. 
 
-The _get_ function takes two parameters called the _path_ and the _callback_ in that order. The [path](http://expressjs.com/en/api.html#path-examples) is a string and can contain wildcards. The _callback_ is a function we design. Callbacks are like tasks. Node.js will run a task when the time is right. Your callback expects two parameters. The _req_ parameter means request and _res_ parameter means response. The [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) parameters are passed to your function by _Express_ whether we need them or not. Notice we use the response parameter to send information back to the web browser.
+The _get_ function takes two parameters called the _path_ and the _callback_ in that order. The [path](http://expressjs.com/en/api.html#path-examples) is a string and can contain wildcards. The _callback_ is a function you design. Callbacks are like tasks. Node.js will run a task when the time is right. Your callback expects two parameters. The _req_ parameter means request and _res_ parameter means response. The [request](http://expressjs.com/en/api.html#req) and [response](http://expressjs.com/en/api.html#res) parameters are passed to your function by _Express_ whether you need them or not. Notice you use the response parameter to send information back to the web browser.
 
-We call [listen](http://expressjs.com/en/api.html#app.listen) with the port number to start the web service:
+You call [listen](http://expressjs.com/en/api.html#app.listen) with the port number to start the web service:
 
 ```js
 app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 ```
 
-The second parameter of listen is a callback function we design. In this function, we just log an event to the console.
+The second parameter of listen is a callback function you design. In this function, you just log an event to the console.
 
 ## Extending the web service
 
