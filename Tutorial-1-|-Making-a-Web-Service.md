@@ -91,8 +91,6 @@ app.listen(port, () => console.log(`Example app listening on port ${port}!`));
 
 This is enough code to create your first app. The app acts as a web service. 
 
-## Running and Understanding the app.js File
-
 To _run_ your app, go to Webstorm, right-click your app.js file and click _Run 'app.js'_. If you point your web browser to the url:
 
 http://localhost:3000
