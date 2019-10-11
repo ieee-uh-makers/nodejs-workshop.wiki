@@ -34,8 +34,9 @@ Create a file called _MembersDao.js_ in the root of the project folder. The file
 
 ```js
 let sqlite3 = require("sqlite3");
-let dbFilePath = "db.sqlite";
-let db = null;
+
+module.exports.dbFilePath = "db.sqlite";
+module.exports.db = null;
 ```
 
 You'll be using _sqlite3_ to interact with the sqlite module you installed. You'll be creating the database at the location pointed by _dbFilePath_. According to _dbFilePath_, the location will be the root of the project folder and the file name will be "db.sqlite". You'll be using _db_ to manage the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection.
@@ -43,7 +44,7 @@ You'll be using _sqlite3_ to interact with the sqlite module you installed. You'
 Add a _createDatabase_ function to MembersDao.js that takes no parameters and returns no value. The function should perform the following actions:
 
 * create a database at the location pointed by _dbFilePath_ using [sqlite3.Database](https://github.com/mapbox/node-sqlite3/wiki/API#new-sqlite3databasefilename-mode-callback)
-* print a success or error message using [console.log](https://developer.mozilla.org/en-US/docs/Web/API/Console/log)
+* print an error message using [console.error](https://developer.mozilla.org/en-US/docs/Web/API/Console/error)
 * save the database connection to _db_
 
 The _createDatabase_ function should be assigned to _module.exports_ so your main code can call the function directly.
@@ -52,11 +53,9 @@ The function should look like this:
 
 ```js
 module.exports.createDatabase = function() {
-    db = new sqlite3.Database(dbFilePath, (err) => {
+    module.exports.db = new sqlite3.Database(module.exports.dbFilePath, (err) => {
         if (err) {
-            console.log('Could not connect to database', err)
-        } else {
-            console.log('Connected to database')
+            console.error('Could not connect to database', err)
         }
     })
 };
@@ -98,10 +97,10 @@ module.exports.createTable = function() {
     let params = [];
 
     let promise = new Promise(function(resolve, reject) {
-        db.run(sql, params, function (err) {
+        module.exports.db.run(sql, params, function (err) {
             if (err) {
-                console.log('Error running sql ' + sql);
-                console.log(err);
+                console.error('Error running sql ' + sql);
+                console.error(err);
                 reject(err);
             } else {
                 let result = "Success!";
@@ -200,10 +199,10 @@ module.exports.insert = function(name) {
     let params = [name];
 
     let promise = new Promise(function(resolve, reject) {
-        db.run(sql, params, function (err) {
+        module.exports.db.run(sql, params, function (err) {
             if (err) {
-                console.log('Error running sql ' + sql);
-                console.log(err);
+                console.error('Error running sql ' + sql);
+                console.error(err);
                 reject(err);
             } else {
                 let result = { id: this.lastID };
@@ -254,15 +253,15 @@ The function should look like this:
 
 ```js
 module.exports.select = function(id) {
-    let sql = 'SELECT * FROM members WHERE name = ?';
+    let sql = 'SELECT * FROM members WHERE id = ?';
 
     let params = [id];
 
     let promise = new Promise(function(resolve, reject) {
-        db.get(sql, params, function (err, row) {
+        module.exports.db.get(sql, params, function (err, row) {
             if (err) {
-                console.log('Error running sql ' + sql);
-                console.log(err);
+                console.error('Error running sql ' + sql);
+                console.error(err);
                 reject(err);
             } else {
                 resolve(row)
@@ -302,10 +301,10 @@ module.exports.selectAll = function() {
     let params = [];
 
     let promise = new Promise(function(resolve, reject) {
-        db.all(sql, params, function (err, rows) {
+        module.exports.db.all(sql, params, function (err, rows) {
             if (err) {
-                console.log('Error running sql ' + sql);
-                console.log(err);
+                console.error('Error running sql ' + sql);
+                console.error(err);
                 reject(err);
             } else {
                 resolve(rows)
@@ -350,20 +349,20 @@ The function should look like this:
 module.exports.update = function(id, name) {
     let sql = 'UPDATE members SET name = ? WHERE id = ?';
 
-    let params = [id, name];
+    let params = [name, id];
 
     let promise = new Promise(function(resolve, reject) {
-        db.run(sql, params, function (err) {
+        module.exports.db.run(sql, params, function (err) {
             if (err) {
-                console.log('Error running sql ' + sql);
-                console.log(err);
+                console.error('Error running sql ' + sql);
+                console.error(err);
                 reject(err);
             } else {
                 let result = {
                     id: id,
                     name: name
                 };
-                
+
                 resolve(result)
             }
         });
@@ -402,10 +401,10 @@ module.exports.remove = function(id) {
     let params = [id];
 
     let promise = new Promise(function(resolve, reject) {
-        db.run(sql, params, function (err) {
+        module.exports.db.run(sql, params, function (err) {
             if (err) {
-                console.log('Error running sql ' + sql);
-                console.log(err);
+                console.error('Error running sql ' + sql);
+                console.error(err);
                 reject(err);
             } else {
                 let result = {
