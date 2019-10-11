@@ -51,10 +51,10 @@ You'll be using _sqlite3_ to interact with the sqlite module you installed. You'
 
 You'll anticipate outside code will read or write to _dbFilePath_ and _db_ so you attach those variables to _module.exports_. The code outside the module can access the variables like so:
 
-===
+```js
 let memberDao = require("MemberDao")
 console.log(memberDao.dbFilePath) // prints the database file path
-===
+```
 
 Add a _createDatabase_ function to MembersDao.js that takes no parameters and returns no value. The function should perform the following actions:
 
