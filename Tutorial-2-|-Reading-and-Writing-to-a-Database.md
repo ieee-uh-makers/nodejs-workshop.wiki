@@ -423,18 +423,26 @@ module.exports.remove = function(id) {
 
 You must test the code before developing the code more. A software engineer on your team has written tests for the _insert_, _select_, _update_, _remove_ methods you implemented. The tests use [Mocha](https://mochajs.org/) to make writing tests easier.
 
-Install Mocha. To do this in WebStorm, open a terminal and run this command:
+First, install Mocha. To do this in WebStorm, open a terminal and run this command:
 
 ```bash
 npm install mocha --save
 ```
 
-Next, edit your _/package.json_ file and make your scripts section look like the json fragment below:
+Second, create a _tests_ folder at the root of the project and copy all the test files from [here](https://github.com/ieee-uh-makers/nodejs-workshop) into this folder.
+
+Third, edit your _package.json_ file and make your _scripts_ section look like the json fragment below:
 
 ```
-"scripts":{
-"test":"mocha"
-},
+  "scripts": {
+    "test": "mocha ./test"
+  },
+```
+
+Finally, run the tests. To do this in WebStorm, open a terminal and run this command:
+
+```
+npm run test
 ```
 
 ## Final Code Review
