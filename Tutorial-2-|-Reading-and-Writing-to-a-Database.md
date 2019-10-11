@@ -39,7 +39,7 @@ module.exports.dbFilePath = "db.sqlite";
 module.exports.db = null;
 ```
 
-You use _sqlite3_ to interact with the sqlite module you installed. You will create the database at the location pointed by _dbFilePath_. According to _dbFilePath_, the location will be the root of the project folder and the file name will be "db.sqlite". You use _db_ to manage the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection.
+You will use _sqlite3_ to interact with the sqlite module you installed. You will create the database at the location pointed by _dbFilePath_. According to _dbFilePath_, the location will be the root of the project folder and the file name will be "db.sqlite". You will use _db_ to manage the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection.
 
 You anticipate code outside the module will read from or write to _dbFilePath_ and _db_ so you attach those variables to _module.exports_. Code outside the module can access the variables like so:
 
