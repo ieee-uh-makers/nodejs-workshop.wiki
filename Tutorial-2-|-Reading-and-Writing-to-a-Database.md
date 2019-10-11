@@ -429,7 +429,7 @@ A typical test has three parts called [arrange, act, and assert](https://hackern
 * acts on or runs the code to be tested, and
 * assert the expected results have occurred
 
-We won't cover how to create a test in this tutorial but we'll learn how to run a test for a Node.js app.
+We won't cover how to create a test in this tutorial but we'll learn how to run one.
 
 First, install Mocha. To do this in WebStorm, open a terminal and run this command:
 
