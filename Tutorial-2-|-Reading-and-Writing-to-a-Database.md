@@ -37,14 +37,6 @@ let sqlite3 = require("sqlite3");
 
 module.exports.dbFilePath = "db.sqlite";
 module.exports.db = null;
-
-// In this design, we use module.exports to make dbFilePath and db public. 
-// This means outside code can read and write to those variables.
-//
-// If we wanted to make dbFilePath and db private, we would define them like so:
-// 
-// let dbFilePath = "db.sqlite"
-// let db = null
 ```
 
 You'll be using _sqlite3_ to interact with the sqlite module you installed. You'll be creating the database at the location pointed by _dbFilePath_. According to _dbFilePath_, the location will be the root of the project folder and the file name will be "db.sqlite". You'll be using _db_ to manage the [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection.
