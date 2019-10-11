@@ -421,11 +421,15 @@ module.exports.remove = function(id) {
 ```
 ## Testing the Code
 
-You must test the code before developing the code more. A software engineer on your team has written tests for the _insert_, _select_, _update_, _remove_ methods you implemented. The tests use [Mocha](https://mochajs.org/) to make writing tests easier. A typical test has three parts called [arrange, act, and assert](https://hackernoon.com/a-crash-course-on-testing-with-node-js-6c7428d3da02) where the test
+You must test the code before developing the code more. A software engineer on your team has written tests for the _insert_, _select_, _update_, _remove_ methods you implemented. The tests use [Mocha](https://mochajs.org/) to make writing tests easier.
+
+A typical test has three parts called [arrange, act, and assert](https://hackernoon.com/a-crash-course-on-testing-with-node-js-6c7428d3da02) where the test
 
 * arranges the preconditions and necessary inputs
-* acts on or runs the code to be tested,
-* and assert the expected results have happened
+* acts on or runs the code to be tested, and
+* assert the expected results have occurred
+
+We won't cover how to create a test in this tutorial but we'll learn how to run a test for a Node.js app.
 
 First, install Mocha. To do this in WebStorm, open a terminal and run this command:
 
