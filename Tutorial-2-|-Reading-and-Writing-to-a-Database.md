@@ -48,6 +48,8 @@ let memberDao = require("MemberDao")
 console.log(memberDao.dbFilePath) // prints the database file path
 ```
 
+Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what you're doing above. Properties you assign to _module.exports_ can be read, written, or called by code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module.
+
 Add a _createDatabase_ function to MembersDao.js that takes no parameters and returns no value. The function should perform the following actions:
 
 * create a database at the location pointed by _dbFilePath_ using [sqlite3.Database](https://github.com/mapbox/node-sqlite3/wiki/API#new-sqlite3databasefilename-mode-callback)
@@ -67,8 +69,6 @@ module.exports.createDatabase = function() {
     })
 };
 ```
-
-Using _module.exports_ in your code only makes sense if you're designing the file to be a Node.js module. This is what you're doing above. Properties you assign to _module.exports_ can be read, written, or called by code that [require](https://nodejs.org/en/knowledge/getting-started/what-is-require/) your module.
 
 The _sqlite3.Database_ function creates a connection to the database. The function takes _dbFilePath_ and an optional error handling function as parameters. The _sqlite3.Database_ function returns a [database](https://github.com/mapbox/node-sqlite3/wiki/API#database) connection which we store in _db_.
 
