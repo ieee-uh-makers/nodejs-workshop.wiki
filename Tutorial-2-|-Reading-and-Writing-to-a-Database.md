@@ -445,6 +445,32 @@ Finally, run the tests. To do this in WebStorm, open a terminal and run this com
 npm run test
 ```
 
+You should see output like this:
+
+```
+C:\Users\user\WebstormProjects\nodejs-workshop-tutorial>npm run test
+
+> nodejs-workshop-tutorial@1.0.0 test C:\Users\user\WebstormProjects\nodejs-workshop-tutorial
+> mocha ./test
+
+  MemberDaoTest
+    #insert
+      √ should insert a member
+    #select
+      √ should select a member
+      √ member should have an id property
+    #selectAll
+      √ should select all members
+    #update
+      √ should update a member
+    #remove
+      √ should remove a member
+
+  6 passing (228ms)
+
+C:\Users\user\WebstormProjects\nodejs-workshop-tutorial>
+```
+
 ## Final Code Review
 
 The code discussed on this page is given below so you can check your work.
