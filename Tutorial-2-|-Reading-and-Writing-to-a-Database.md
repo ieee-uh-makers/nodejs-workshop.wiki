@@ -429,7 +429,7 @@ Install Mocha. To do this in WebStorm, open a terminal and run this command:
 npm install mocha --save
 ```
 
-Next, edit your `package.json` file and make your scripts section look like the json fragment below:
+Next, edit your _/package.json_ file and make your scripts section look like the json fragment below:
 
 ```
 "scripts":{
