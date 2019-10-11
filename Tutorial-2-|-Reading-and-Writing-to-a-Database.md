@@ -87,7 +87,7 @@ CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT,
     email TEXT
-    )`
+)
 ```
 
 The _createTable_ function should be assigned to _module.exports_.
