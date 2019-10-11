@@ -235,9 +235,9 @@ The function should look like this:
 
 ```js
 module.exports.insertTestData = function() {
-    module.exports.insert("Clark");
-    module.exports.insert("Goku");
-    module.exports.insert("Saitama");
+    module.exports.insert("Clark", "clark@uh.edu");
+    module.exports.insert("Goku", "goku@uh.edu");
+    module.exports.insert("Saitama", "saitama@uh.edu");
 };
 ```
 
