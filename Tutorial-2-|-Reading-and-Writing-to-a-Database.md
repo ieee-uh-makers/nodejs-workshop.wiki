@@ -85,7 +85,8 @@ The database admin has given you the _sql_ code to create the table below:
 ```sql
 CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT
+    name TEXT,
+    email TEXT
     )`
 ```
 
@@ -98,7 +99,8 @@ module.exports.createTable = function() {
     let sql = `
     CREATE TABLE IF NOT EXISTS members (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT
+    name TEXT,
+    email TEXT
     )`;
 
     let params = [];
@@ -190,7 +192,7 @@ The _member object_ should have this format:
 The database admin has provided the _sql_ code for adding a member below:
 
 ```sql
-INSERT INTO members (name) VALUES (?)
+INSERT INTO members (name, email) VALUES (?, ?)
 ```
 
 The '?' symbol is known to the _sqlite3_ module as placeholders. Your function must fill in the placeholder above with the member's name.
@@ -200,10 +202,10 @@ The _insert_ function should be assigned to _module.exports_.
 The function should look like this:
 
 ```js
-module.exports.insert = function(name) {
-    let sql = 'INSERT INTO members (name) VALUES (?)';
+module.exports.insert = function(name, email) {
+    let sql = 'INSERT INTO members (name, email) VALUES (?, ?)';
 
-    let params = [name];
+    let params = [name, email];
 
     let promise = new Promise(function(resolve, reject) {
         module.exports.db.run(sql, params, function (err) {
