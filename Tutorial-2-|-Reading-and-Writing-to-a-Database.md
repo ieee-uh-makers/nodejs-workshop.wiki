@@ -680,4 +680,4 @@ module.exports.remove = function(id) {
 * You used Promises to write Asynchronous code
 * Your module can create a database and a table
 * Your module can insert, update, select, and delete rows of a table
-* You ran tests made with a Javascript test framework called Mocha
+* You ran tests that use a Javascript test framework called Mocha
