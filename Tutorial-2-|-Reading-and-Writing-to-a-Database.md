@@ -340,7 +340,8 @@ The _member object_ should represent the updated member and have this format:
 ```js
 {
   id: 1,
-  name: 'john doe'
+  name: 'john doe',
+  email: 'jdoe@uh.edu'
 }
 ```
 
@@ -355,10 +356,10 @@ The _update_ function should be assigned to _module.exports_.
 The function should look like this:
 
 ```js
-module.exports.update = function(id, name) {
-    let sql = 'UPDATE members SET name = ? WHERE id = ?';
+module.exports.update = function(id, name, email) {
+    let sql = 'UPDATE members SET name = ?, email = ? WHERE id = ?';
 
-    let params = [name, id];
+    let params = [name, email, id];
 
     let promise = new Promise(function(resolve, reject) {
         module.exports.db.run(sql, params, function (err) {
@@ -369,7 +370,8 @@ module.exports.update = function(id, name) {
             } else {
                 let result = {
                     id: id,
-                    name: name
+                    name: name,
+                    email: email
                 };
 
                 resolve(result)
